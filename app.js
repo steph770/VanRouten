@@ -14,7 +14,7 @@ for(const[s,r,t,l,,,m,k]of ROUTEN){const b=BUCH[s],d=tage(b.dauer);
  b.sim.forEach((q,i)=>{const n=Math.max(1,Math.round(q.km/90)),e=Math.max(n+1,Math.round(q.km/50));
   const y={id:s+'-'+(i+1),p:s+4,r,t:q.n,l:q.l,k:q.k,km:q.km,ca:q.ca,web:q.web,weg:q.weg,a:q.a,b:q.b,m:zeit(q.n,q.weg[0][0]),d0:n,d1:e,dauer:n+' bis '+e+' Tage',eltern:x};T.push(ID[y.id]=y)})}
 for(const x of T){x.mitte=x.weg[x.weg.length>>1];x.such=(x.t+' '+x.l+' '+x.k+' '+(x.stops?x.stops.map(s=>s[0]).join(' '):x.a+' '+x.b)).toLowerCase()}
-const std=x=>x.an?(x.an.h<1?'unter 1':de(x.an.h<10?Math.round(x.an.h*2)/2:Math.round(x.an.h)))+' h':'-';
+const std=x=>x.an?.text?x.an.text:x.an?(x.an.h<1?'unter 1':de(x.an.h<10?Math.round(x.an.h*2)/2:Math.round(x.an.h)))+' h':'-';
 
 const KEY='van-routen-v1';let S={fav:[],done:[]};try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({fav:S.fav,done:S.done}))}catch{}};
@@ -132,7 +132,9 @@ addEventListener('hashchange',route);
 
 function dekodieren(s){const P=[];let i=0,y=0,x=0;const n=()=>{let b,v=0,h=0;do{b=s.charCodeAt(i++)-63;v|=(b&31)<<h;h+=5}while(b>=32);return v&1?~(v>>1):v>>1};while(i<s.length){y+=n();x+=n();P.push([y/1e4,x/1e4])}return P}
 const los=()=>{linien();chips();filtern();if(!/^#(liste|seite-)/.test(location.hash))history.replaceState(null,'','#karte');route()};
-fetch('wege.json').then(r=>r.json()).then(w=>{for(const x of T){const o=w[x.id];if(!o)continue;if(o.p){x.pfad=dekodieren(o.p);x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}}).catch(()=>{}).then(los);
+fetch('wege.json').then(r=>r.json()).then(w=>{for(const x of T){const o=w[x.id];if(!o)continue;if(o.p){x.pfad=dekodieren(o.p);x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}
+ // Kanaren: Fahrt nach Südspanien plus gut ein Tag Fähre, kein Routendienst rechnet das durch
+ for(const i of['22-3','58-2'])ID[i].an={h:55,f:0,text:'über 50 h'}}).catch(()=>{}).then(los);
 const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe($('map'));
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 }
