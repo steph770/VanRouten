@@ -1,0 +1,28 @@
+name: Straßenverläufe berechnen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [buch.js, tools/routen.mjs, .github/workflows/wege.yml]
+permissions:
+  contents: write
+concurrency: wege
+jobs:
+  wege:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/routen.mjs
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wege.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Straßenverläufe und Fahrzeiten aktualisiert"
+          git pull --rebase
+          git push
