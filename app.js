@@ -23,7 +23,7 @@ const F0={q:'',m:0,h:0,t:0,r:'',s:'',a:false};let F={...F0},vis=T,sim=false,wahl
 
 // ---- Karte ----
 const breit=()=>innerWidth>=760;
-const map=L.map('map',{zoomSnap:.25,minZoom:2.5,maxZoom:15,maxBounds:[[26,-36],[75,62]],maxBoundsViscosity:.8,attributionControl:false,fadeAnimation:false});
+const map=L.map('map',{zoomSnap:.1,touchZoom:false,bounceAtZoomLimits:false,minZoom:2.5,maxZoom:15,maxBounds:[[26,-36],[75,62]],maxBoundsViscosity:.8,attributionControl:false,fadeAnimation:false});
 L.control.attribution({prefix:false}).addAttribution('Karte: Natural Earth, Routen: <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>').addTo(map);
 const start=()=>map.fitBounds(breit()?[[35.5,-22],[68.5,31]]:[[36,-10],[62,27]],{animate:false});start();
 for(const[n,z]of[['basis',200],['strassen',250],['linien',450]])map.createPane(n).style.zIndex=z;
@@ -46,7 +46,10 @@ function beschriften(){pinsL.clearLayers();orte.clearLayers();const z=map.getZoo
  if(!cur){const L1=T.filter(x=>sichtbar(x)&&!x.eltern||x===wahl).sort((a,b)=>(b===wahl)-(a===wahl)||S.fav.includes(b.id)-S.fav.includes(a.id)||b.km-a.km);
   for(const x of L1){const p=map.latLngToContainerPoint(x.mitte),r=[p.x-17,p.y-13,p.x+17,p.y+13];if(x!==wahl&&!frei(r))continue;box.push(r);
    L.marker(x.mitte,{interactive:false,keyboard:false,icon:L.divIcon({className:'pin k'+x.r+(S.fav.includes(x.id)?' fav':'')+(x===wahl?' on':''),html:x.p,iconSize:[34,26]})}).addTo(pinsL)}}
+ // Seitenschilder der ähnlichen Touren: auf der Übersicht erst ab mittlerer Vergrößerung
  const P=halte.map(h=>({h,p:map.latLngToContainerPoint(h.at)}));for(const{p}of P)box.push([p.x-7,p.y-7,p.x+7,p.y+7]);
+ if(cur||z>=4.8)for(const x of T){if(!x.eltern||x===wahl||!sichtbar(x))continue;const p=map.latLngToContainerPoint(x.mitte),r=[p.x-16,p.y-12,p.x+16,p.y+12];if(!bd.contains(x.mitte)||!frei(r))continue;box.push(r);
+  L.marker(x.mitte,{interactive:false,keyboard:false,icon:L.divIcon({className:'pin s k'+x.r+(S.fav.includes(x.id)?' fav':''),html:x.p,iconSize:[32,24]})}).addTo(pinsL)}
  for(const{h,p}of P){const e=h.m.getElement()?.firstChild;if(!e)continue;e.style.display='';const w=e.offsetWidth||h.n.length*8;let ok=0;
   for(const[x,y]of[[10,-7],[-w-10,-7],[-w/2,9],[-w/2,-23]]){const q=[p.x+x,p.y+y,p.x+x+w,p.y+y+14];if(q[0]<2||q[2]>sz.x-2||!frei(q))continue;box.push(q);e.style.cssText=`left:${x}px;top:${y}px`;ok=1;break}
   if(!ok)e.style.display='none'}
@@ -60,6 +63,18 @@ map.on('click',e=>{const kand=T.filter(x=>x.z[1]._map&&sichtbar(x));let best=nul
  waehle(best)});
 fetch('basis.json').then(r=>r.json()).then(a=>{for(const o of a)if(o.k!=='ort')L.polygon(o.p,{renderer:bas,pane:'basis',className:o.k,interactive:false,smoothFactor:.7,stroke:o.k==='land',color:'',fillColor:'',fillOpacity:1,weight:1}).addTo(map);
  ORT=a.filter(o=>o.k==='ort').sort((p,q)=>q.c-p.c||p.r-q.r);beschriften()}).catch(()=>{});
+
+// Zwei-Finger-Zoom über Pointer Events. Greift auch, wenn ein Finger auf Knopf oder Kurzkarte liegt oder noch eine Zoomanimation läuft.
+{const el=$('buehne'),F2=new Map();let g=null,raf=0;
+ const pt=e=>{const r=$('map').getBoundingClientRect();return L.point(e.clientX-r.left,e.clientY-r.top)},zwei=()=>[...F2.values()].slice(0,2);
+ const beginn=()=>{map._stop();if(map._animatingZoom)map._onZoomTransitionEnd();const[a,b]=zwei();g={d:Math.max(20,a.distanceTo(b)),z:map.getZoom(),ll:map.containerPointToLatLng(a.add(b).divideBy(2)),neu:null}};
+ const ende=()=>{if(!g)return;cancelAnimationFrame(raf);const n=g.neu;g=null;if(n){map._resetView(n[0],n[1]);map.fire('zoomend')}};
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(e.isPrimary)F2.clear();F2.set(e.pointerId,pt(e));if(F2.size===2)beginn()},true);
+ addEventListener('pointermove',e=>{if(!F2.has(e.pointerId))return;F2.set(e.pointerId,pt(e));if(!g||F2.size<2)return;
+  const[a,b]=zwei(),z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),map.getScaleZoom(a.distanceTo(b)/g.d,g.z))),m=a.add(b).divideBy(2).subtract(map.getSize().divideBy(2));
+  if(!g.neu&&Math.abs(z-g.z)<.02)return;if(!g.neu)map._moveStart(true,false);
+  g.neu=[map.unproject(map.project(g.ll,z).subtract(m),z),z];cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(g?.neu)map._move(g.neu[0],g.neu[1],{pinch:true,round:false})})},true);
+ for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(F2.delete(e.pointerId)&&F2.size<2)ende()},true)}
 
 // ---- Bausteine ----
 const nr=x=>`<span class="nr k${x.r}${x.eltern?' s':''}"><small>Seite</small>${x.p}</span>`;

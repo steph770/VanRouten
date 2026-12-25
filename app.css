@@ -12,7 +12,7 @@ h1{font-size:20px;line-height:1.1;font-weight:800;margin:0;flex:1;padding-top:3p
 nav{display:flex;border:2px solid #ffffff66;border-radius:10px;overflow:hidden}
 nav a{color:#fff;text-decoration:none;min-height:40px;display:grid;place-items:center;padding:3px 14px 0}
 nav a[aria-current]{background:#fff;color:#12292e;font-weight:600}
-#buehne{position:relative}#map{outline:0!important;height:100%;background:var(--sea);font:inherit;z-index:0}
+#buehne{position:relative;touch-action:none}#map{touch-action:none!important;outline:0!important;height:100%;background:var(--sea);font:inherit;z-index:0}
 #panel{overflow-y:auto;background:var(--bg);outline:0}
 [data-v=karte] #panel,[data-v=liste] #buehne{display:none}
 [data-v=detail]{grid-template-rows:auto 45% minmax(0,1fr)}[data-v=detail] #panel{border-top:4px solid var(--act)}[data-v=detail] .knopf,[data-v=detail] #karte{display:none}
@@ -27,7 +27,7 @@ nav a[aria-current]{background:#fff;color:#12292e;font-weight:600}
 .weg{fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-color-scheme:dark){.leaflet-strassen-pane{filter:invert(1) hue-rotate(180deg) brightness(.85)}}
 .pin{display:grid;place-items:center;border-radius:14px;color:#fff;background:var(--c);border:2px solid #fff;box-shadow:0 1px 3px #0007;font-weight:800;font-size:13px;line-height:1;padding-top:2px;pointer-events:none!important}
-.pin.fav{border-color:var(--act);box-shadow:0 0 0 2px #12292e}.pin.on{background:var(--act);color:#12292e;border-color:#12292e;z-index:9999!important}
+.pin.s{background:#fff;color:var(--c);border-color:var(--c)}.pin.fav{border-color:var(--act);box-shadow:0 0 0 2px #12292e}.pin.on{background:var(--act);color:#12292e;border-color:#12292e;z-index:9999!important}
 .ort,.stop{white-space:nowrap;font-size:13px;line-height:1;pointer-events:none!important;width:auto!important;height:auto!important;color:light-dark(#3f3823,#dbe5d8)}
 .ort::before,.stop::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:currentColor}
 .ort span,.stop span{position:absolute;left:7px;top:-6px;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
