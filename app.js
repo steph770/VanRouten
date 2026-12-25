@@ -132,7 +132,8 @@ addEventListener('hashchange',route);
 
 function dekodieren(s){const P=[];let i=0,y=0,x=0;const n=()=>{let b,v=0,h=0;do{b=s.charCodeAt(i++)-63;v|=(b&31)<<h;h+=5}while(b>=32);return v&1?~(v>>1):v>>1};while(i<s.length){y+=n();x+=n();P.push([y/1e4,x/1e4])}return P}
 const los=()=>{linien();chips();filtern();if(!/^#(liste|seite-)/.test(location.hash))history.replaceState(null,'','#karte');route()};
-fetch('wege.json').then(r=>r.json()).then(w=>{for(const x of T){const o=w[x.id];if(!o)continue;if(o.p){x.pfad=dekodieren(o.p);x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}
+fetch('wege.json').then(r=>r.json()).then(w=>{for(const x of T){const o=w[x.id];if(!o)continue;// Küstenstraße mit vielen Fähren: der Routendienst weicht ins Inland aus, dann bleibt die vereinfachte Linie
+  if(o.p&&!(x.eltern&&o.km>x.km*1.35)){x.pfad=dekodieren(o.p);x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}
  // Kanaren: Fahrt nach Südspanien plus gut ein Tag Fähre, kein Routendienst rechnet das durch
  for(const i of['22-3','58-2'])ID[i].an={h:55,f:0,text:'über 50 h'}}).catch(()=>{}).then(los);
 const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe($('map'));
