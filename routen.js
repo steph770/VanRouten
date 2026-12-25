@@ -51,4 +51,4 @@ window.ROUTEN=[
 [298,3,'Immer Richtung Norden durch Skandinavien','',62.5,15.5,[6,7,8],'Lange Nordfahrt. Länder und Verlauf fehlen noch.',1],
 [304,3,'Einmal quer durch Südengland','Vereinigtes Königreich',51,-2.2,[5,6,7,8,9],'Quer durch den Süden, mit Küste und alten Städten.'],
 [310,3,'Unterwegs in Südschweden','Schweden',56.7,14.3,[5,6,7,8,9],'Wälder, Seen und Ostseeküste.']
-].map(([s,r,t,l,a,o,m,k,u])=>({s,r,t,l,at:[a,o],m,k,u}));
+];
