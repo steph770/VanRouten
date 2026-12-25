@@ -103,7 +103,7 @@ function detail(){const x=cur;
 <h3>Beste Reisezeit</h3>${mon(x)}<p class="q" style="margin-top:6px">${esc(x.zeit)}</p>
 ${x.hinweis?`<p><b>Hinweis:</b> ${esc(x.hinweis)}</p>`:''}
 <div class="akt">${ext(tourLink(x),'Route in Google Maps','go')}${ext(dir('Wien',x.weg[0].join(','),[]),'Anreise in Google Maps')}${knoepfe(x)}</div>
-<dl><dt>Stationen</dt><dd>${x.stops.map(s=>esc(s[0])).join(' - ')}</dd><dt>Länder</dt><dd>${esc(x.l)}</dd><dt>Probieren</dt><dd>${esc(x.essen)}</dd>${x.he?`<dt>Heimfahrt</dt><dd>rund ${std({an:x.he})} ab ${esc(x.stops.at(-1)[0])}</dd>`:''}</dl>
+<dl><dt>Stationen</dt><dd>${x.stops.map(s=>esc(s[0])).join(' - ')}</dd><dt>Länder</dt><dd>${esc(x.l)}</dd><dt>Probieren</dt><dd>${esc(x.essen)}</dd>${x.he?`<dt>Heimfahrt</dt><dd>${std({an:x.he})} ab ${esc(x.stops.at(-1)[0])}</dd>`:''}</dl>
 <p class="q">Fahrzeiten ohne Pausen und Stau.${faehre(x)}</p>
 <h3>${x.spot.art}</h3><p><b>${esc(x.spot.n)}</b><br>${esc(x.spot.d)}</p><div class="akt">${ext(gm(x.spot.at),'Platz in Google Maps')}${x.spot.web?ext('https://'+x.spot.web.replace(/^www\.spots/,'spots'),'Reservieren'):''}</div>
 <h3>Ähnliche Touren auf S. ${x.p+4}</h3><p class="q">Reisezeit und Dauer nennt das Buch hier nicht, beides ist geschätzt.</p>
