@@ -1,7 +1,7 @@
 // Berechnet echte Straßenverläufe und Fahrzeiten ab Wien mit OSRM (Open Source Routing Machine, Daten: OpenStreetMap).
 // Läuft in GitHub Actions. Unveränderte Touren werden übersprungen. Ergebnis: wege.json
 import fs from 'node:fs';import vm from 'node:vm';import crypto from 'node:crypto';
-const V=5,WIEN=[48.2082,16.3738],BASE='https://router.project-osrm.org/route/v1/driving/';
+const V=6,WIEN=[48.2082,16.3738],BASE='https://router.project-osrm.org/route/v1/driving/';
 const w={window:{}};vm.runInNewContext(fs.readFileSync('buch.js','utf8'),w);const B=w.window.BUCH;
 let alt={};try{alt=JSON.parse(fs.readFileSync('wege.json','utf8'))}catch{}
 const D=Math.PI/180,hav=(a,b)=>12742*Math.asin(Math.sqrt(Math.sin((a[0]-b[0])*D/2)**2+Math.cos(a[0]*D)*Math.cos(b[0]*D)*Math.sin((a[1]-b[1])*D/2)**2));
@@ -23,8 +23,8 @@ async function strecke(P){const S=[[]];P.forEach((p,i)=>{const f=i&&FAEHRE.find(
  return{g:G,weit}}
 // Stichfahrten an Zwischenpunkten entfernen, außer sie führen zu einem Halt
 function stiche(P,halte){let i=1;const O=[...P];
- while(i<O.length-1){let k=1;let w=0;while(i-k>=0&&i+k<O.length&&hav(O[i-k],O[i+k])<.03&&(w+=hav(O[i-k],O[i-k+1]))<4)k++;k--;
-  if(k>0&&w<4&&!halte.some(h=>hav(h,O[i])<1.2)){O.splice(i-k+1,2*k);i=Math.max(1,i-k)}else i++}
+ while(i<O.length-1){let k=1;let w=0;while(i-k>=0&&i+k<O.length&&hav(O[i-k],O[i+k])<.006&&(w+=hav(O[i-k],O[i-k+1]))<4)k++;k--;
+  if(k>0&&w>.05&&w<4&&!halte.some(h=>hav(h,O[i])<1.2)){O.splice(i-k+1,2*k);i=Math.max(1,i-k)}else i++}
  return O}
 function dp(P,t){const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];
  while(st.length){const[a,b]=st.pop(),c=Math.cos(P[a][0]*D),ax=P[a][1]*c,ay=P[a][0],dx=P[b][1]*c-ax,dy=P[b][0]-ay,L=dx*dx+dy*dy;let m=0,k=0;
