@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Van-Routen und Roadtrips</title>
-<meta name="description" content="100 Routen aus zwei Büchern, dazu rund 300 ähnliche Touren auf einer Karte, mit Reisezeit, Anreise ab Wien, Tourdauer und Seitenverweis.">
+<meta name="description" content="317 Routen aus neun Reisebüchern, dazu rund 470 Extrarouten auf einer Karte, mit Reisezeit, Anreise ab Wien, Tourdauer und Seitenverweis.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f4a53">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,13 +18,12 @@
 <div class="app" id="app" data-v="karte">
 <header>
 <h1>Van und Roadtrips</h1>
-<div id="bw" role="group" aria-label="Buch"><button data-b="" aria-pressed="true">Beide</button><button data-b="0" aria-pressed="false"><i class="k0"></i>Van Europa</button><button data-b="1" aria-pressed="false"><i class="k1"></i>Roadtrips</button></div>
 <nav aria-label="Ansicht"><a href="#karte" id="nk">Karte</a><a href="#liste" id="nl">Liste</a></nav>
 </header>
 <section id="buehne">
 <div id="map" role="application" aria-label="Karte mit allen Routen"></div>
 <div class="knopf">
-<button id="sim" aria-pressed="false">Ähnliche Touren</button>
+<button class="bb">Bücher</button>
 <button class="fb">Filter</button>
 </div>
 <div id="karte" hidden></div>
@@ -32,13 +31,20 @@
 <main id="panel" tabindex="-1">
 <div id="liste">
 <div class="kopf"><span id="anz" aria-live="polite"></span>
-<select id="sort" aria-label="Sortieren"><option value="s">Nach Buchseite</option><option value="h">Kürzeste Anreise</option><option value="d">Kürzeste Tour</option><option value="k">Wenigste Kilometer</option></select>
-<button class="fb">Filter</button></div>
+<select id="sort" aria-label="Sortieren"><option value="s">Nach Buchseite oder Trip</option><option value="h">Kürzeste Anreise</option><option value="d">Kürzeste Tour</option><option value="k">Wenigste Kilometer</option></select>
+<span><button class="bb">Bücher</button> <button class="fb">Filter</button></span></div>
 <ul id="ul"></ul>
 </div>
 <div id="detail" hidden></div>
 </main>
 </div>
+<dialog id="bd" aria-labelledby="bt">
+<form method="dialog">
+<div class="fk"><h2 id="bt">Bücher</h2><button class="txt" type="button" id="balle"></button></div>
+<div class="fi" id="bl"></div>
+<button class="go" id="bok"></button>
+</form>
+</dialog>
 <dialog id="fd" aria-labelledby="ft">
 <form method="dialog">
 <div class="fk"><h2 id="ft">Filter</h2><button class="txt" type="button" id="reset">Zurücksetzen</button></div>
@@ -49,7 +55,6 @@
 <fieldset><legend>Tage für die Tour, ohne Anreise</legend><div class="chips" id="ft2"></div></fieldset>
 <fieldset><legend>Region</legend><div class="chips" id="fr"></div></fieldset>
 <fieldset><legend>Meine Routen</legend><div class="chips" id="fs"></div></fieldset>
-<label class="haken"><input type="checkbox" id="fa"> Ähnliche Touren einbeziehen</label>
 </div>
 <button class="go" id="fok"></button>
 </form>
@@ -58,6 +63,7 @@
 <script src="routen.js"></script>
 <script src="buch.js"></script>
 <script src="roadtrips.js"></script>
+<script src="ebooks.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

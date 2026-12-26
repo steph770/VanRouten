@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [buch.js, roadtrips.js, tools/routen.mjs, .github/workflows/wege.yml]
+    paths: [buch.js, roadtrips.js, ebooks.js, tools/routen.mjs, .github/workflows/wege.yml]
 permissions:
   contents: write
 concurrency: wege

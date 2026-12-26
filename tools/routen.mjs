@@ -4,6 +4,7 @@ import fs from 'node:fs';import vm from 'node:vm';import crypto from 'node:crypt
 const V=6,WIEN=[48.2082,16.3738],BASE='https://router.project-osrm.org/route/v1/driving/';
 const w={window:{}};vm.runInNewContext(fs.readFileSync('buch.js','utf8'),w);const B=w.window.BUCH;
 vm.runInNewContext(fs.readFileSync('roadtrips.js','utf8'),w);const W=w.window.ROADTRIPS;
+vm.runInNewContext(fs.readFileSync('ebooks.js','utf8'),w);const E=w.window.EBOOKS;
 let alt={};try{alt=JSON.parse(fs.readFileSync('wege.json','utf8'))}catch{}
 const D=Math.PI/180,hav=(a,b)=>12742*Math.asin(Math.sqrt(Math.sin((a[0]-b[0])*D/2)**2+Math.cos(a[0]*D)*Math.cos(b[0]*D)*Math.sin((a[1]-b[1])*D/2)**2));
 const sleep=t=>new Promise(r=>setTimeout(r,t));let n=0;
@@ -37,6 +38,8 @@ function enc(P){let o='',y=0,x=0;const e=v=>{v=v<0?~(v<<1):v<<1;let s='';while(v
 const laenge=P=>P.slice(1).reduce((s,p,i)=>s+hav(P[i],p),0),r1=v=>Math.round(v*10)/10;
 const T=[];for(const[s,x]of Object.entries(B)){T.push({id:s,km:x.km,weg:x.weg,halte:x.stops.map(h=>[h[1],h[2]]),haupt:1});x.sim.forEach((q,i)=>T.push({id:s+'-'+(i+1),km:q.km,weg:q.weg,halte:[q.weg[0],q.weg.at(-1)]}))}
 for(const[s,x]of Object.entries(W)){const f=(id,q,h,haupt)=>T.push({id,km:q.kw||q.km,weg:q.weg,halte:h,haupt,welt:1,flug:!w.window.AUTO(q)});f('w'+s,x,x.stops.filter(h=>h[3]!==0).map(h=>[h[1],h[2]]),1);x.sim.forEach((q,i)=>f('w'+s+'-'+(i+1),q,[q.weg[0],q.weg.at(-1)],0))}
+for(const[b,L]of Object.entries(E))for(const x of L){const h=x.stops.filter(v=>v[3]!==0).map(v=>[v[1],v[2]]);T.push({id:b+x.nr,km:x.km,weg:h,halte:h,haupt:0,welt:1});
+ x.sim.forEach((q,i)=>{const a=x.stops[q.ab];if(!q.fest)T.push({id:b+x.nr+'-'+(i+1),km:Math.max(3,Math.round(hav([a[1],a[2]],q.at)*1.35)),weg:[[a[1],a[2]],q.at],halte:[[a[1],a[2]],q.at],haupt:0,welt:1,flug:1})})}
 const neu={};let i=0;
 for(const t of T){const hash=crypto.createHash('md5').update(JSON.stringify([V,t.km,t.weg,t.halte])).digest('hex').slice(0,8);
  if(alt[t.id]?.hash===hash&&alt[t.id].p&&(alt[t.id].an||t.flug)){neu[t.id]=alt[t.id];continue}
