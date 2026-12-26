@@ -1,11 +1,78 @@
 // Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4. Texte in eigenen Worten.
 // zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
-236:{r:'Europa',t:'Der Belfast Loop',l:'Nordirland',km:230,m:[6,7,8],zeit:'Sommermonate, dann ist die Chance auf klares Wetter am größten',
-k:'Runde ab Belfast: Küstenstraße von Antrim, Giant’s Causeway und die Buchenallee Dark Hedges.',
+194:{r:'Europa',t:null,fehlt:'S. 194 und 197 (Karte und Eckdaten)',
+sim:[
+{n:'Long Island',l:'USA',a:'Central Park',b:'Coney Island',km:429,dauer:'4 Tage',m:[5,6,7,8,9,10],weg:[[40.78,-73.96],[40.946,-73.07],[40.917,-72.662],[41.035,-71.945],[40.884,-72.39],[40.575,-73.98]],k:'Rundfahrt mit Stränden, Weinbergen und Villen bis Montauk und durch die Hamptons zurück.'},
+{n:'Waiheke Island',l:'Neuseeland',a:'Auckland',b:'Te Whau Point',km:62,m:[11,12,1,2,3,4],weg:[[-36.848,174.763],[-36.81,175.025],[-36.783,175.01],[-36.79,175.09],[-36.79,175.155],[-36.83,175.06]],k:'Insel mit Weingütern und Stränden vor Auckland, erreichbar mit der Fähre.'},
+{n:'Der lange Weg rundum',l:'Irland',a:'Dublin',b:'Ardmore',km:1300,dauer:'2 Wochen',m:[5,6,7,8,9],weg:[[53.35,-6.26],[54.597,-5.93],[54.997,-7.31],[54.27,-8.476],[53.489,-10.02],[53.27,-9.05],[51.898,-8.473],[51.952,-7.725]],k:'Gegen den Uhrzeigersinn um die Insel: Belfast, Sligo, Connemara, Galway und Cork.'}]},
+
+200:{r:'Europa',t:'Durch die Weinberge: Route des Vins d’Alsace',l:'Frankreich',km:170,m:[6,7,8,9,10,12],zeit:'Ganzjährig befahrbar. Das Buch hebt sommerliche Weinfeste, den Herbst und die Weihnachtsmärkte hervor',
+k:'Elsässer Weinstraße durch Fachwerkdörfer, unter Burgen vorbei und mit vielen Weinkellern.',
+tipp:'Zimmer in Chambres d’hôtes (Privatpensionen) vermitteln die Touristeninformationen. Besonders hübsch sind Ribeauvillé und Riquewihr, dazu die Hohkönigsburg.',web:'www.alsace-wine-route.com',
+stops:[['Marlenheim',48.622,7.492],['Kintzheim',48.254,7.396],['Riquewihr',48.167,7.298],['Thann',47.809,7.102]],
+weg:[[48.622,7.492],[48.463,7.482],[48.409,7.451],[48.325,7.427],[48.254,7.396],[48.195,7.319],[48.167,7.298],[48.042,7.306],[47.907,7.212],[47.809,7.102]],
+sim:[
+{n:'Dourotal',l:'Portugal',a:'Porto',b:'Miranda do Douro',km:358,dauer:'5 bis 7 Tage',m:[4,5,6,9,10],weg:[[41.15,-8.61],[41.163,-7.789],[41.19,-7.545],[41.25,-7.3],[41.09,-6.81],[41.496,-6.273]],k:'Terrassierte Weinberge über dem Fluss, Portweinkeller und der Aussichtspunkt Casal de Loivos.'},
+{n:'Chiantiroute',l:'Italien',a:'Florenz',b:'Siena',km:71,m:[5,6],mb:1,weg:[[43.77,11.256],[43.584,11.317],[43.468,11.283],[43.318,11.331]],k:'Auf der SR222 durch Zypressen, Olivenhaine und Weinberge. Am schönsten im späten Frühling, wenn der Mohn blüht.'},
+{n:'Lavaux-Weinberge',l:'Schweiz',a:'Lausanne',b:'Château de Chillon',km:40,m:[5,6,7,8,9,10],weg:[[46.52,6.633],[46.476,6.777],[46.46,6.843],[46.433,6.911],[46.414,6.927]],k:'Steile Weinterrassen über dem Genfer See, UNESCO-Welterbe.'}]},
+
+206:{r:'Europa',t:'Die drei Corniches an der Côte d’Azur',l:'Frankreich, Monaco',km:76,kmt:'72 bis 80',m:[5,6,9],zeit:'Mai, Juni und September, im Sommer ist viel Verkehr',
+k:'Drei Panoramastraßen übereinander zwischen Nizza und Menton, vorbei an Monaco.',
+tipp:'Badesachen einpacken. Schöner Abschluss ist ein Drink über dem Meer in Èze.',web:'www.frenchriviera-tourism.com',
+stops:[['Nizza',43.7,7.266],['La Turbie',43.746,7.401],['Menton',43.775,7.497],['Monaco',43.738,7.424],['Èze',43.728,7.362]],
+weg:[[43.7,7.266],[43.737,7.355],[43.746,7.401],[43.775,7.497],[43.752,7.478],[43.738,7.424],[43.728,7.362]],
+sim:[
+{n:'Mont-Blanc-Tunnel',l:'Schweiz, Frankreich, Italien',a:'Genf',b:'Aosta',km:135,m:[5,6,7,8,9,10],weg:[[46.204,6.143],[46.06,6.55],[45.923,6.87],[45.797,6.969],[45.737,7.315]],k:'Drei Länder und 11,6 km mautpflichtiger Tunnel unter dem höchsten Berg der Alpen.'},
+{n:'Die Cevennen',l:'Frankreich',a:'St-Jean-du-Gard',b:'Viadukt von Millau',km:142,m:[4,5,6,9,10],mb:1,weg:[[44.105,3.885],[44.324,3.594],[44.363,3.41],[44.193,3.206],[44.098,3.078],[44.085,3.022]],k:'Auf den Spuren von R. L. Stevenson nach Florac und durch die Tarnschlucht. Im Juli und August drohen Staus.'},
+{n:'Verdonschlucht',l:'Frankreich',a:'Moustiers-Ste-Marie',b:'Castellane',km:87,dauer:'1 Tag',m:[4,5,6,9,10],weg:[[43.847,6.222],[43.777,6.213],[43.768,6.3],[43.778,6.343],[43.745,6.35],[43.768,6.377],[43.847,6.513]],k:'Am Rand einer fast 1 km tiefen Schlucht entlang, mit der Aussichtsrunde Route des Crêtes.'}]},
+
+212:{r:'Europa',t:'Durchs Baltikum: Von Estland nach Litauen',l:'Estland, Lettland, Litauen',km:948,m:[6,7,8,9],zeit:'Am besten im Juni zur Sonnenwende, bis September ist an der Küste viel los',
+k:'Von Tallinn über Riga und das einsame Kap Kolka bis zu den Dünen der Kurischen Nehrung.',
+tipp:'Viel Natur zum Zelten, Campingausrüstung mitnehmen. Abstecher ab Tallinn in den Lahemaa-Nationalpark.',
+stops:[['Tallinn',59.437,24.754],['Pärnu',58.385,24.497],['Riga',56.949,24.105],['Kolka',57.747,22.59],['Klaipėda',55.71,21.13],['Nida',55.303,21.006]],
+weg:[[59.437,24.754],[58.385,24.497],[57.313,25.275],[57.153,24.853],[56.949,24.105],[57.747,22.59],[57.39,21.56],[56.89,21.18],[56.505,21.01],[55.71,21.13],[55.303,21.006]],
+sim:[
+{n:'Normandie und Bretagne',l:'Frankreich',a:'Caen',b:'Saint-Malo',km:293,m:[5,6,7,8,9],weg:[[49.183,-0.371],[49.34,-0.622],[49.37,-0.88],[49.409,-1.317],[48.838,-1.597],[48.636,-1.511],[48.649,-2.026]],k:'Orte und Friedhöfe des Zweiten Weltkriegs, der Mont-Saint-Michel und die alte Hafenstadt Saint-Malo.'},
+{n:'Der amerikanische Süden',l:'USA',a:'Charleston',b:'Gettysburg',km:1062,m:[4,5,6,9,10],weg:[[32.777,-79.931],[37.541,-77.436],[39.475,-77.745],[39.831,-77.231]],k:'Schauplätze des Bürgerkriegs von Fort Sumter über Richmond bis Gettysburg.'},
+{n:'Schottland',l:'Schottland',a:'Stirling',b:'Inverness',km:377,m:[5,6,7,8,9],weg:[[56.117,-3.937],[56.393,-4.619],[56.663,-5.0],[56.82,-5.105],[57.478,-4.092],[57.477,-4.224]],k:'Schlachtfelder und Highlands: Wallace Monument, Glencoe und Culloden.'}]},
+
+218:{r:'Europa',t:'Auf der Adria-Magistrale in Kroatien',l:'Kroatien',km:593,m:[5,6,9,10],zeit:'Mai und Juni sowie September und Oktober, also in der Nebensaison',
+k:'Die ganze kroatische Küste hinunter, zwischen Dinarischen Alpen und Inseln, über Zadar bis Dubrovnik.',
+tipp:'Von Norden nach Süden fahren, dann liegt das Meer mit der Abendsonne rechts. Privatzimmer erkennt man an Schildern mit "Sobe". Wein, Olivenöl und Honig direkt an der Straße kaufen.',web:'www.hak.hr',
+stops:[['Rijeka',45.327,14.442],['Zadar',44.119,15.231],['Trogir',43.517,16.25],['Dubrovnik',42.65,18.094]],
+weg:[[45.327,14.442],[44.99,14.903],[44.526,15.07],[44.29,15.45],[44.119,15.231],[43.735,15.895],[43.517,16.25],[43.297,17.018],[42.65,18.094]],
+sim:[
+{n:'Strände im Alentejo und an der Algarve',l:'Portugal',a:'Vila Nova de Milfontes',b:'Cacela Velha',km:360,m:[5,6,9,10],weg:[[37.724,-8.783],[37.319,-8.803],[37.008,-8.94],[37.102,-8.673],[37.019,-7.93],[37.157,-7.546]],k:'Wilde Atlantikstrände, Surforte und die Altstädte Aljezur, Lagos und Faro.'},
+{n:'Mediterrane Mäander',l:'Spanien',a:'Málaga',b:'Barcelona',km:1095,m:[4,5,6,9,10],weg:[[36.72,-4.42],[36.838,-2.46],[36.765,-2.1],[37.606,-0.986],[39.47,-0.376],[41.119,1.245],[41.237,1.806],[41.385,2.173]],k:'Die Mittelmeerküste hinauf: Cabo de Gata, Valencia, römisches Tarragona und Sitges.'},
+{n:'Highway 1 in Florida',l:'USA',a:'Amelia Island',b:'Miami Beach',km:764,m:[11,12,1,2,3,4],weg:[[30.67,-81.462],[30.44,-81.438],[29.895,-81.314],[28.573,-80.8],[26.705,-80.036],[25.79,-80.13]],k:'Küstenfahrt über St. Augustine und das Kennedy Space Center bis Miami.'}]},
+
+224:{r:'Europa',t:'Schwarzwälder Höhen',l:'Deutschland',km:121,kmt:'121 (davon 60 Schwarzwaldhochstraße)',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. April bis Oktober ist mein Richtwert ohne Schnee, der Autor des Buchs fuhr im Winter',
+k:'Auf der Schwarzwaldhochstraße von Baden-Baden nach Freudenstadt und durchs Kinzigtal zu den Wasserfällen von Triberg.',
+hinweis:'Im Winter mit Schneeverwehungen rechnen: Winterreifen und Schneeketten mitnehmen und vorher das Wetter prüfen.',
+tipp:'Schwarzwälder Kirschtorte im Café Schäfer in Triberg. Baiersbronn ist für seine Sterneküche bekannt.',web:'www.schwarzwaldhochstrasse.de',
+stops:[['Baden-Baden',48.761,8.24],['Freudenstadt',48.464,8.411],['Schiltach',48.29,8.342],['Triberg',48.131,8.232]],
+weg:[[48.761,8.24],[48.665,8.225],[48.56,8.222],[48.464,8.411],[48.357,8.408],[48.29,8.342],[48.293,8.222],[48.21,8.232],[48.131,8.232]],
+sim:[
+{n:'Großglockner-Hochalpenstraße',l:'Österreich',a:'Bruck',b:'Bruck',km:96,m:[5,6,7,8,9,10],mb:1,weg:[[47.284,12.823],[47.122,12.827],[47.082,12.842],[47.075,12.752],[47.04,12.842],[47.082,12.842],[47.284,12.823]],k:'Serpentinen zur Edelweißspitze und zur Kaiser-Franz-Josefs-Höhe. Je nach Wetter von Anfang Mai bis Anfang November offen.'},
+{n:'Furkapass',l:'Schweiz',a:'Gletsch',b:'Realp',km:31,m:[7,8],mb:1,weg:[[46.562,8.361],[46.572,8.415],[46.598,8.503]],k:'Passstraße aus dem Film "Goldfinger" auf 2431 m, mit Blick zum Rhonegletscher. Im Winter gesperrt.'},
+{n:'Geiranger-Trollstigen',l:'Norwegen',a:'Langevatn',b:'Sogge bru',km:104,m:[5,6,7,8,9,10],mb:1,weg:[[62.01,7.4],[62.101,7.206],[62.31,7.26],[62.457,7.671],[62.5,7.7]],k:'Provinzstraße 63 mit Haarnadelkurven über dem Geirangerfjord. Normalerweise Mai bis Oktober offen, bei Schnee oder Nässe auch mal gesperrt.'}]},
+
+230:{r:'Europa',t:'Auf den Spuren der Targa Florio',l:'Italien',km:72,m:[4,5,6,9,10],zeit:'Das Buch rät, den Sommertrubel zu meiden oder ganz früh am Morgen zu fahren. Die Monate sind mein Richtwert',
+k:'Runde auf der alten Rennstrecke durch die Madonie-Berge auf Sizilien, mit Hunderten Kurven und einem Stück Küste.',
+tipp:'In Collesano gibt es ein Targa-Florio-Museum. Viele kleine Hotels an der Küste und in den Bergdörfern, Palermo ist rund 50 km entfernt.',
+stops:[['Cerda',37.903,13.817],['Campofelice di Roccella',37.99,13.877],['Collesano',37.92,13.937],['Scillato',37.858,13.906],['Caltavuturo',37.82,13.891],['Cerda',37.903,13.817]],
+weg:[[37.903,13.817],[37.968,13.78],[37.99,13.877],[37.92,13.937],[37.858,13.906],[37.82,13.891],[37.903,13.817]],
+sim:[
+{n:'Cannonball Run',l:'USA',a:'Manhattan',b:'Redondo Beach',km:4608,m:[4,5,6,9,10],weg:[[40.754,-73.98],[39.961,-82.999],[39.768,-86.158],[38.627,-90.199],[35.468,-97.516],[35.084,-106.65],[35.198,-111.651],[33.84,-118.39]],k:'Quer durch die USA, auf den Spuren eines illegalen Rennens der 1970er. Heute besser mit Pausen und Tempolimit.'},
+{n:'Snaefell Mountain Course',l:'Isle of Man',a:'Douglas',b:'Douglas',km:61,m:[4,5,6,7,8,9],weg:[[54.167,-4.478],[54.186,-4.56],[54.222,-4.69],[54.305,-4.585],[54.322,-4.385],[54.253,-4.462],[54.167,-4.478]],k:'Rundkurs des Motorradrennens Tourist Trophy. Von Ende Mai bis Anfang Juni für das Rennen gesperrt, schnell und sehr gefährlich.'},
+{n:'Mille Miglia',l:'Italien',a:'Brescia',b:'Brescia',km:1609,m:[4,5,6,9,10],weg:[[45.54,10.22],[45.438,10.992],[44.838,11.62],[44.418,12.2],[43.91,12.913],[42.464,14.214],[42.35,13.4],[41.9,12.496],[43.318,11.331],[43.77,11.256],[44.494,11.343],[44.801,10.328],[45.133,10.023],[45.54,10.22]],k:'Tausend Meilen von Brescia nach Rom und zurück, einst Straßenrennen, heute jährliche Oldtimer-Rallye.'}]},
+
+236:{r:'Europa',t:'Ein Tag auf dem Belfast-Loop',l:'Nordirland',km:230,dauer:'1 Tag',m:[6,7,8],zeit:'Sommermonate, dann ist die Chance auf klares Wetter am größten',
+k:'Runde ab Belfast: Küstenstraße von Antrim, Giant’s Causeway und weite Strände bis Castlerock.',
 tipp:'Frischer Fisch im Harry’s Shack in Portstewart, danach Honigeis bei Morelli’s. Kleidung zum Schichten einpacken.',
-stops:[['Belfast',54.597,-5.93],['Giant’s Causeway',55.233,-6.518],['Dark Hedges',55.135,-6.381],['Belfast',54.597,-5.93]],
-weg:[[54.597,-5.93],[54.852,-5.815],[54.966,-5.955],[55.08,-6.058],[55.204,-6.245],[55.233,-6.518],[55.135,-6.381],[54.597,-5.93]],
+stops:[['Belfast',54.597,-5.93],['Larne',54.852,-5.815],['Cushendall',55.08,-6.058],['Ballycastle',55.204,-6.245],['Giant’s Causeway',55.233,-6.518],['Castlerock',55.165,-6.785],['Ballymena',54.865,-6.28],['Belfast',54.597,-5.93]],
+weg:[[54.597,-5.93],[54.852,-5.815],[54.966,-5.955],[55.08,-6.058],[55.204,-6.245],[55.233,-6.518],[55.186,-6.72],[55.165,-6.785],[55.132,-6.668],[54.865,-6.28],[54.597,-5.93]],
 sim:[
 {n:'Von Portland nach Bar Harbor',l:'USA',a:'Portland (Maine)',b:'Bar Harbor',km:251,m:[6,7,8],mb:1,weg:[[43.66,-70.256],[43.914,-69.965],[43.911,-69.82],[44.188,-69.076],[44.21,-69.065],[44.388,-68.204]],k:'Fischerdörfer, Leuchttürme und Hummerbrötchen, am Ende der Acadia National Park. Laut Buch am besten im Sommer.'},
 {n:'Von Dublin nach Portlaoise',l:'Irland',a:'Dublin',b:'Portlaoise',km:137,m:[5,6,7,8,9],weg:[[53.35,-6.26],[53.138,-6.31],[53.01,-6.327],[53.053,-6.48],[53.035,-7.3]],k:'Durch die Wicklow Mountains über den Pass Sally Gap und das Klostertal Glendalough.'},
