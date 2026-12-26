@@ -1,6 +1,145 @@
 // Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4 (Ausnahmen: ww, sp). Texte in eigenen Worten.
 // zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
+30:{r:'Afrika & Naher Osten',t:'Eines Königs würdig: Jebel Hafeet',l:'Vereinigte Arabische Emirate',km:187,kmt:'187 (175 bis Green Mubazzarah, 12 zum Gipfel)',m:[12,1,2],zeit:'Winter, dann liegen die Temperaturen meist unter 30 Grad',
+k:'Von Abu Dhabi durch die Wüste nach al-Ain und auf perfektem Asphalt in vielen Kurven auf den Berg des Emirs.',
+tipp:'Übernachten im Mercure Grand am Berg. Ab Dubai ist die Strecke mit rund 150 km kürzer, dort lassen sich Fahrzeuge auch leichter mieten.',
+stops:[['Abu Dhabi',24.454,54.377],['Al-Ain',24.2,55.74],['Jebel Hafeet',24.058,55.777]],
+weg:[[24.454,54.377],[24.2,55.74],[24.1,55.75],[24.058,55.777]],
+sim:[
+{n:'Col de Turini',l:'Frankreich',a:'Sospel',b:'Col de Turini',km:25,m:[5,6,7,8,9,10],weg:[[43.878,7.447],[43.978,7.392]],k:'34 Haarnadelkurven auf 1604 m, bekannt von der Rallye Monte Carlo. Im Winter kann die Straße gesperrt sein.'},
+{n:'Death Valley',l:'USA',a:'Baker',b:'Scotty’s Castle',km:610,m:[11,12,1,2,3],weg:[[35.265,-116.07],[35.973,-116.271],[36.23,-116.767],[36.457,-116.866],[36.606,-117.146],[37.032,-117.34]],k:'Salzpfannen, Dünen und Geisterstädte. Viel Wasser und eine gute Klimaanlage sind Pflicht. Scotty’s Castle war bei Drucklegung geschlossen, vorher prüfen.'},
+{n:'Schweizer Alpen',l:'Schweiz',a:'Arosa',b:'Zermatt',km:612,m:[6,7,8,9],weg:[[46.783,9.68],[46.85,9.53],[46.636,8.594],[46.73,8.447],[46.686,7.863],[46.561,8.338],[46.4,8.133],[46.067,7.777]],k:'Pässe, Seen und Gipfelblicke vom Schilthorn und auf den Aletschgletscher. Zermatt ist autofrei, das letzte Stück geht es ab Täsch mit dem Zug.'}]},
+
+36:{r:'Afrika & Naher Osten',t:'Auf der Panoramaroute',l:'Südafrika',km:209,m:[4,5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von April bis September ist mein Richtwert',
+k:'Durch die Drakensberge am Blyde River Canyon entlang, zu Wasserfällen, Aussichtspunkten und dem Goldgräberort Pilgrim’s Rest.',
+tipp:'Unterwegs die Pancakes im Harrie’s in Graskop probieren. Übernachten am Canyon oder im Pilgrim’s Rest Royal Hotel. Der Krüger-Nationalpark liegt gleich nebenan.',web:'www.southafrica.net',
+stops:[['Hoedspruit',-24.35,30.95],['Three Rondavels',-24.575,30.8],['Graskop',-24.935,30.84],['Pilgrim’s Rest',-24.908,30.757]],
+weg:[[-24.35,30.95],[-24.54,31.03],[-24.46,30.6],[-24.575,30.8],[-24.675,30.81],[-24.935,30.84],[-24.908,30.757]],
+sim:[
+{n:'Grande Strada delle Dolomiti',l:'Italien',a:'Bozen',b:'Seiser Alm',km:195,m:[6,7,8,9],weg:[[46.498,11.354],[46.427,11.685],[46.487,11.813],[46.537,12.136],[46.55,11.87],[46.574,11.67],[46.54,11.62]],k:'Prachtstraße durch die Dolomiten mit Blick auf Felszacken, zurück über St. Ulrich.'},
+{n:'Sea to Sky Highway',l:'Kanada',a:'Horseshoe Bay',b:'Whistler',km:132,m:[5,6,7,8,9,10],weg:[[49.376,-123.27],[49.7,-123.155],[50.116,-122.957]],k:'Vom Meer bei Vancouver in die Berge, vorbei am Granitfelsen Stawamus Chief und den Brandywine Falls.'},
+{n:'Großartige Natur in Spanien',l:'Spanien',a:'Capileira',b:'Tarifa',km:792,m:[3,4,5,9,10,11],weg:[[36.96,-3.359],[36.953,-4.545],[37.389,-5.984],[37.131,-6.485],[37.389,-5.984],[36.25,-5.96],[36.013,-5.606]],k:'Von der Sierra Nevada über die Felsen von El Torcal und den Nationalpark Doñana zu den Surfstränden von Tarifa.'}]},
+
+42:{r:'Afrika & Naher Osten',t:'Von Marrakesch nach Taroudannt',l:'Marokko',km:227,m:[4,5,6,9,10],zeit:'Mitte April bis Mitte Juni sowie September und Oktober. Im Sommer drückend heiß, im Winter kann der Pass gesperrt sein',
+k:'Über den schmalen, ausgesetzten Pass Tizi n’Test quer durch den Hohen Atlas in die Souss-Ebene.',
+hinweis:'Nur bei Tageslicht fahren. Mit Wetterumschwüngen, Erdrutschen, riskanten Überholern und Tieren auf der Straße rechnen. Das Erdbeben von 2023 hat die Region stark getroffen, den Straßenzustand vorher prüfen.',
+tipp:'Wer die Aussicht genießen will, lässt besser jemand anderen fahren. Voller Tank und viel Wasser.',
+stops:[['Marrakesch',31.63,-7.99],['Tin Mal',30.985,-8.228],['Tizi n’Test',30.868,-8.379],['Taroudannt',30.47,-8.877]],
+weg:[[31.63,-7.99],[31.25,-7.98],[30.985,-8.228],[30.868,-8.379],[30.47,-8.877]],
+sim:[
+{n:'Susten-Furka-Grimsel',l:'Schweiz',a:'Andermatt',b:'Andermatt',km:121,m:[6,7,8,9],mb:1,weg:[[46.636,8.594],[46.707,8.6],[46.73,8.447],[46.707,8.226],[46.561,8.338],[46.562,8.361],[46.572,8.415],[46.636,8.594]],k:'Drei Alpenpässe an einem Tag. Von Oktober bis Mai gesperrt.'},
+{n:'Combe Laval',l:'Frankreich',a:'Vassieux-en-Vercors',b:'Pont-en-Royans',km:45,m:[5,6,7,8,9,10],weg:[[44.895,5.37],[44.972,5.352],[45.02,5.29],[45.063,5.343]],k:'In die Felswand gehauene Straße im Vercors, mit niedrigen Überhängen und wenig Platz zum Ausweichen. Nur für Schwindelfreie.'},
+{n:'Serra do Rio do Rastro',l:'Brasilien',a:'Tubarão',b:'São Joaquim',km:134,m:[4,5,6,7,8,9],weg:[[-28.47,-49.0],[-28.39,-49.397],[-28.39,-49.55],[-28.337,-49.637],[-28.294,-49.932]],k:'Nachts beleuchtete Serpentinen durch Schluchten. Busse und Lkw brauchen in den Kurven die ganze Breite.'}]},
+
+50:{r:'Amerika',t:'Der Highway nach Hana auf Hawaii',l:'USA',km:52,dauer:'mindestens ein paar Stunden, besser mit Übernachtung',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. Die trockeneren Monate April bis Oktober sind mein Richtwert',
+k:'Über 600 Kurven und 54 meist einspurige Brücken entlang der Regenwaldküste von Maui.',
+hinweis:'Starker Regen kann Schlammlawinen auslösen. Höchstens 40 km/h, Einheimische vorbeilassen.',
+tipp:'Um 8 Uhr losfahren, vorher in Kahului oder Paia volltanken. Wer in Hana übernachtet, kann auf dem Rückweg die restlichen Wasserfälle besuchen.',
+stops:[['Twin Falls',20.912,-156.243],['Hana',20.758,-155.985]],
+weg:[[20.912,-156.243],[20.86,-156.145],[20.758,-155.985]],
+sim:[
+{n:'Waimea Canyon Drive',l:'USA',a:'Waimea',b:'Pu’u o Kila Lookout',km:31,m:[4,5,6,7,8,9,10],weg:[[21.957,-159.67],[22.07,-159.66],[22.147,-159.63]],k:'Auf Kauai am "Grand Canyon des Pazifiks" entlang bis zum Aussichtspunkt.'},
+{n:'Oahus Windward Coast',l:'USA',a:'Honolulu',b:'Kahuku',km:61,m:[4,5,6,7,8,9,10],weg:[[21.307,-157.858],[21.4,-157.74],[21.52,-157.837],[21.68,-157.95]],k:'Über den Pali Highway an die grüne Küste, vorbei an der Kualoa Ranch zu den Shrimp-Imbisswagen in Kahuku.'},
+{n:'Chain of Craters Road',l:'USA',a:'Crater Rim Road',b:'Holei Sea Arch',km:64,kmt:'64 hin und zurück',m:[4,5,6,7,8,9,10],weg:[[19.43,-155.26],[19.295,-155.098],[19.43,-155.26]],k:'Durch erstarrte Lava am Kilauea hinunter zum Meer. Lavaströme können die Straße jederzeit verändern.'}]},
+
+56:{r:'Amerika',t:'Just for Kicks: Route 66',l:'USA',km:3940,m:[5,6,7,8,9],zeit:'Später Frühling, Sommer und früher Herbst. Im Sommer Unterkünfte vorab buchen',
+k:'Die Mutter aller Straßen: von Chicago durch acht Bundesstaaten bis Los Angeles, mit Neonreklamen, Diners und Kuriositäten.',
+tipp:'Navis leiten gern auf die Interstate um, besser hilft der EZ66 Guide for Travelers. Ab halbem Tank die nächste Tankstelle suchen.',
+unsicher:'Die Linie zeigt den heutigen Straßenverlauf und folgt nicht überall der alten Route 66',
+stops:[['Chicago',41.879,-87.624],['St. Louis',38.627,-90.199],['Tulsa',36.154,-95.99],['Amarillo',35.2,-101.83],['Albuquerque',35.084,-106.65],['Seligman',35.326,-112.877],['Los Angeles',34.01,-118.496]],
+weg:[[41.879,-87.624],[39.8,-89.65],[38.627,-90.199],[37.209,-93.29],[36.154,-95.99],[35.468,-97.516],[35.2,-101.83],[35.687,-105.938],[35.084,-106.65],[35.198,-111.651],[35.326,-112.877],[35.19,-114.053],[34.9,-117.02],[34.01,-118.496]],
+sim:[
+{n:'Overseas Highway',l:'USA',a:'Key Largo',b:'Key West',km:182,m:[12,1,2,3,4,5],weg:[[25.087,-80.447],[24.714,-81.09],[24.555,-81.78]],k:'Über 42 Brücken durch die Florida Keys, darunter die Seven Mile Bridge. In der Hurrikansaison bedenken: Es gibt nur diese eine Straße.'},
+{n:'Kancamagus Highway',l:'USA',a:'Conway',b:'Lincoln',km:56,m:[6,7,8,9,10],weg:[[43.979,-71.12],[44.046,-71.67]],k:'Panoramastraße durch die White Mountains, am schönsten zur Laubfärbung.'},
+{n:'Route 6 in Massachusetts',l:'USA',a:'Provincetown',b:'Providence',km:192,m:[5,6,9,10],weg:[[42.058,-70.179],[41.776,-70.543],[41.64,-70.93],[41.824,-71.413]],k:'Über Cape Cod Richtung Rhode Island. Im Sommer oft Stau durch den Strandverkehr.'}]},
+
+62:{r:'Amerika',t:'Der Icefields Parkway',l:'Kanada',km:230,m:[9,10,11],zeit:'Das Buch empfiehlt den Spätherbst',
+k:'Durch die Nationalparks Banff und Jasper, vorbei an Gletschern, türkisen Seen und Wasserfällen der Rocky Mountains.',
+hinweis:'Bären und Elche an der Straße: Abstand halten und im Auto bleiben. Im Spätherbst mit Schnee und Winterverhältnissen rechnen.',
+tipp:'Fernglas, Wanderschuhe und Picknick einpacken. Mit dem Snowcoach geht es aufs Columbia Icefield.',web:'www.icefieldsparkway.com',
+stops:[['Lake Louise',51.425,-116.177],['Columbia Icefield',52.22,-117.22],['Jasper',52.873,-118.08]],
+weg:[[51.425,-116.177],[51.67,-116.46],[51.97,-116.72],[52.22,-117.22],[52.664,-117.88],[52.873,-118.08]],
+sim:[
+{n:'Trollstigen',l:'Norwegen',a:'Åndalsnes',b:'Valldal',km:89,m:[6,7,8,9],mb:1,weg:[[62.567,7.687],[62.457,7.671],[62.298,7.262]],k:'Elf Haarnadelkurven zwischen Wasserfällen. Von Oktober bis Mitte Mai gesperrt.'},
+{n:'Great Glen',l:'Schottland',a:'Glasgow',b:'Inverness',km:280,m:[4,5,6,7,8,9,10],weg:[[55.861,-4.25],[56.204,-4.71],[56.393,-4.619],[56.663,-5.0],[56.82,-5.105],[57.324,-4.442],[57.477,-4.224]],k:'Auf der A82 vorbei an Loch Lomond, Glen Coe, Ben Nevis und Loch Ness.'},
+{n:'Alaska Highway',l:'Kanada, USA',a:'Dawson Creek',b:'Delta Junction',km:2232,m:[6,7,8,9],weg:[[55.76,-120.235],[58.805,-122.7],[60.063,-128.71],[60.72,-135.06],[60.753,-137.51],[63.336,-142.985],[64.038,-145.73]],k:'Heute durchgehend asphaltiert, aber mit wenigen, weit verstreuten Tankstellen. Wildnis und Wildtiere satt.'}]},
+
+68:{r:'Amerika',t:'Der Salar de Uyuni',l:'Bolivien, Chile',km:500,dauer:'3 bis 4 Tage',m:[5,6,7,8,9,10,11],zeit:'Mai bis November. Von Dezember bis April stehen Teile unter Wasser: schöner Spiegeleffekt, aber nicht überall befahrbar',piste:1,
+k:'Über die größte Salzpfanne der Welt und durch das Hochland mit seinen Lagunen bis in die Atacamawüste.',
+hinweis:'Selbst fahren geht nur mit eigenem Geländewagen, Mietwagenfirmen verbieten den Salar. Lebensmittel, Benzin, Wasser und mehrere Ersatzreifen mitnehmen.',
+tipp:'Meist als geführte Tour. Erfahrung des Fahrers und Zustand des Fahrzeugs prüfen. Ab Uyuni sind Touren deutlich günstiger.',
+stops:[['Uyuni',-20.46,-66.825],['Chiguana',-21.05,-67.95],['Reserva Eduardo Avaroa',-22.2,-67.78],['San Pedro de Atacama',-22.911,-68.2]],
+weg:[[-20.46,-66.825],[-20.3,-66.94],[-20.243,-67.627],[-21.05,-67.95],[-22.2,-67.78],[-22.88,-67.8],[-22.911,-68.2]],
+sim:[
+{n:'Bonneville Flats',l:'USA',a:'Wendover',b:'Wendover',km:40,m:[7,8,9,10],piste:1,weg:[[40.737,-114.037],[40.762,-113.896],[40.82,-113.85],[40.762,-113.896],[40.737,-114.037]],k:'Salzwüste der Geschwindigkeitsrekorde. Vorhandenen Spuren folgen, Wasser und schlammige Ränder meiden, danach das Auto waschen.'},
+{n:'Etosha-Pfanne',l:'Namibia',a:'Nehale lya Mpingana Gate',b:'Anderson Gate',km:193,m:[5,6,7,8,9,10],weg:[[-18.5,16.73],[-18.807,16.94],[-19.036,16.47],[-19.18,15.918],[-19.33,15.94]],k:'Am Südrand der Salzpfanne von Wasserloch zu Wasserloch, mit Löwen, Elefanten und Nashörnern. Die Pfanne selbst darf man nicht befahren.'},
+{n:'Makgadikgadi Pans',l:'Botswana',a:'Maun',b:'Maun',km:483,m:[5,6,7,8,9,10],piste:1,weg:[[-19.983,23.417],[-20.206,25.24],[-20.47,24.51],[-19.983,23.417]],k:'Mit dem Geländewagen zu Salzpfannen und riesigen Baobabs. In der Regenzeit von November bis März kommen Zebraherden.'}]},
+
+74:{r:'Amerika',t:'An der brasilianischen Costa Verde',l:'Brasilien',km:555,m:[4,5,6,7,8,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit, warnt aber vor Schlammlawinen in den Regenmonaten. April bis Oktober ist mein Richtwert',
+k:'Auf der BR-101 von Rio de Janeiro nach Santos, zwischen Regenwald und Traumstränden, mit dem Kolonialort Paraty.',
+hinweis:'Viele Radarfallen: Das Schild "Fiscalização Eletrônica" kündigt sie an.',
+tipp:'Übernachten in Paraty oder Picinguaba. Fischküche im Banana da Terra. Abstecher mit der Fähre auf die autofreie Ilha Grande.',web:'www.picinguaba.com',
+stops:[['Rio de Janeiro',-22.907,-43.2],['Angra dos Reis',-23.007,-44.318],['Paraty',-23.22,-44.713],['Ubatuba',-23.434,-45.07],['São Sebastião',-23.8,-45.4],['Santos',-23.96,-46.33]],
+weg:[[-22.907,-43.2],[-22.86,-43.78],[-23.007,-44.318],[-23.22,-44.713],[-23.434,-45.07],[-23.8,-45.4],[-23.85,-46.14],[-23.96,-46.33]],
+sim:[
+{n:'Eine venezianische Reise',l:'Italien',a:'Venedig',b:'Treviso',km:186,m:[4,5,6,9,10],weg:[[45.438,12.32],[45.407,11.876],[45.547,11.546],[45.8,11.914],[45.667,12.243]],k:'Villen am Brenta-Kanal, Giotto in Padua, Palladio in Vicenza und das Hügelstädtchen Asolo.'},
+{n:'Haida Gwaii',l:'Kanada',a:'Skidegate',b:'Rose Spit',km:137,m:[6,7,8,9],weg:[[53.27,-132.0],[53.57,-131.94],[53.69,-132.18],[54.01,-132.14],[54.07,-131.79]],k:'Abgelegene Inseln mit Kultur der Haida, Wald und langem Sandstrand. Anreise mit der Fähre ab Prince Rupert, Mietwagen vorab buchen.'},
+{n:'Die norditalienischen Seen',l:'Italien',a:'Stresa',b:'Bergamo',km:206,m:[4,5,6,9,10],weg:[[45.885,8.53],[46.06,8.697],[45.92,8.55],[45.91,8.617],[45.81,9.085],[45.987,9.262],[45.856,9.39],[45.695,9.67]],k:'Lago Maggiore und Comer See mit Fähre von Verbania nach Laveno, Bellagio und Como.'}]},
+
+80:{r:'Amerika',t:'Rund um Gaspésie in Québec',l:'Kanada',km:885,m:[5,6,7,8,9,10],zeit:'Frühling und Herbst für Vögel, Sommer für Livemusik und Kajakfahren mit Walen, Herbst zum Lachsfischen, Winter für Wintersport',
+k:'Die Route 132 rund um die Halbinsel: Klippen, Fischerdörfer, der Forillon-Nationalpark und der Felsen Rocher Percé.',
+hinweis:'Elche auf der Straße, vor allem im Herbst in der Dämmerung. Beim Campen Lebensmittel wegen Schwarzbären weit weg vom Zelt lagern.',
+tipp:'Abstecher auf der Route 299 durch die Chic-Choc-Berge.',web:'www.tourisme-gaspesie.com',
+stops:[['Sainte-Flavie',48.61,-68.23],['Amqui',48.465,-67.43],['New Richmond',48.16,-65.86],['Percé',48.524,-64.213],['Gaspé',48.83,-64.48],['Sainte-Flavie',48.61,-68.23]],
+weg:[[48.61,-68.23],[48.465,-67.43],[47.97,-66.94],[48.16,-65.86],[48.524,-64.213],[48.83,-64.48],[48.99,-64.39],[49.124,-66.49],[48.85,-67.53],[48.61,-68.23]],
+sim:[
+{n:'Klondike Highway',l:'USA, Kanada',a:'Skagway',b:'Dawson City',km:715,m:[6,7,8,9],weg:[[59.458,-135.31],[60.166,-134.71],[60.72,-135.06],[62.09,-136.29],[64.06,-139.43]],k:'Auf den Spuren des Goldrauschs über den White Pass und Whitehorse in die Goldgräberstadt Dawson.'},
+{n:'Viking Trail',l:'Kanada',a:'Deer Lake',b:'St. Anthony',km:489,m:[6,7,8,9],weg:[[49.17,-57.43],[49.59,-57.92],[50.71,-57.35],[51.595,-55.53],[51.37,-55.595]],k:'Neufundlands Westküste mit Fjorden, Eisbergen und einer Wikingersiedlung ganz im Norden.'},
+{n:'Stewart-Cassiar Highway',l:'Kanada',a:'Kitwanga Junction',b:'Watson Lake',km:740,m:[6,7,8,9],weg:[[55.1,-128.08],[58.44,-130.02],[60.063,-128.71]],k:'Durch eine der einsamsten Gegenden British Columbias, mit Bären, Elchen und Geisterstädten.'}]},
+
+86:{r:'Amerika',t:'Auf der Carretera Austral',l:'Chile',km:1240,m:[10,11,12,1,2,3,4],zeit:'Oktober bis April',
+k:'Von Puerto Montt durch Patagonien nach Villa O’Higgins, vorbei an Fjorden, Gletschern und Urwald.',
+hinweis:'Es gibt oft Erdrutsche, also Zeitpuffer einplanen. Ersatzreifen, Wagenheber, Schlafsack, Lebensmittel und Wasser für eine Panne mitnehmen.',
+tipp:'Ein Geländewagen ist nicht nötig, viel Bodenfreiheit schon. Drei Fähren am Anfang, in der Hochsaison vorab buchen. Wer Zeit sparen will, fliegt nach Balmaceda und startet in Coyhaique.',
+stops:[['Puerto Montt',-41.47,-72.94],['Villa Santa Lucía',-43.41,-72.37],['Coyhaique',-45.571,-72.068],['Tortel',-47.8,-73.53],['Villa O’Higgins',-48.467,-72.56]],
+weg:[[-41.47,-72.94],[-41.96,-72.43],[-42.56,-72.6],[-42.917,-72.71],[-43.41,-72.37],[-45.571,-72.068],[-46.62,-72.67],[-47.254,-72.573],[-47.8,-73.53],[-48.467,-72.56]],
+sim:[
+{n:'Dempster Highway',l:'Kanada',a:'Dawson City',b:'Inuvik',km:736,m:[6,7,8,9],piste:1,weg:[[64.06,-139.43],[66.37,-136.72],[67.437,-134.88],[68.36,-133.72]],k:'Schotterstraße über den Polarkreis. Geländewagen, zwei Ersatzreifen, voller Tank und Lebensmittel, unterwegs gibt es praktisch kein Telefonnetz.'},
+{n:'Highway 500',l:'Malaysia',a:'Kota Kinabalu',b:'Tambunan',km:75,m:[1,2,3,4],weg:[[5.98,116.073],[5.775,116.34],[5.67,116.36]],k:'Steile Serpentinen durch den Dschungel Borneos auf 1800 m, unterwegs das Zentrum für die Riesenblume Rafflesia.'},
+{n:'Uluru und Red Centre',l:'Australien',a:'Uluru',b:'Tyler Pass Lookout',km:1224,m:[4,5,6,7,8],mb:1,weg:[[-25.24,130.985],[-25.3,130.73],[-25.24,130.985],[-24.25,131.51],[-23.698,133.88],[-23.78,133.07],[-23.63,132.73],[-23.67,132.35]],k:'Uluru, Kata Tjuta, Kings Canyon und die Schluchten der West MacDonnell Ranges. Nur April bis August, sonst ist es unerträglich heiß.'}]},
+
+92:{r:'Amerika',t:'Durch die Calchaquí-Täler',l:'Argentinien',km:523,m:[6,7,8],zeit:'Juni bis August ist es trocken, nachts aber nahe dem Gefrierpunkt. Von Dezember bis März können schwere Regen Straßen unpassierbar machen',
+k:'Rundtour ab Salta: über Cachi und eine skurrile Felslandschaft zu den Hochlagen-Weinbergen von Cafayate.',
+tipp:'Übernachten in der Lehmziegel-Estancia La Merced del Alto bei Cachi oder zwischen Reben in Cafayate. Weißwein Torrontés probieren. Abstecher: Museum von James Turrell im Weingut Colomé.',
+stops:[['Salta',-24.782,-65.423],['Cachi',-25.12,-66.165],['Cafayate',-26.073,-65.976],['Salta',-24.782,-65.423]],
+weg:[[-24.782,-65.423],[-25.1,-65.53],[-25.12,-66.165],[-25.44,-66.31],[-25.68,-66.17],[-26.073,-65.976],[-25.46,-65.57],[-24.782,-65.423]],
+sim:[
+{n:'Central Otago',l:'Neuseeland',a:'Queenstown',b:'Wanaka',km:128,m:[11,12,1,2,3,4],weg:[[-45.031,168.662],[-45.038,169.2],[-45.09,169.16],[-44.84,169.41],[-44.7,169.13]],k:'Durch das Gibbston Valley und Bannockburn zu Pinot noir und Riesling aus sehr südlicher Lage.'},
+{n:'Val d’Orcia',l:'Italien',a:'Montepulciano',b:'Radicofani',km:90,m:[4,5,6,9,10],weg:[[43.1,11.787],[43.078,11.679],[43.058,11.49],[43.004,11.617],[42.897,11.768]],k:'Toskanische Bilderbuchhügel mit Pienza, Brunello aus Montalcino und einer Burg zum Abschluss.'},
+{n:'Willamette Valley',l:'USA',a:'Portland (Oregon)',b:'Eugene',km:180,m:[5,6,7,8,9,10],weg:[[45.515,-122.68],[45.21,-123.195],[44.565,-123.262],[44.052,-123.087]],k:'Oregons Pinot-noir-Tal zwischen Küste und Kaskadengebirge, mit vielen Farmen und Weingütern.'}]},
+
+98:{r:'Amerika',t:'Southern Utah National Park Rundweg',l:'USA',km:764,m:[10,11,12,1,2,3],zeit:'Nebensaison von Oktober bis März. Milde Tage, nachts empfindlich kalt',
+k:'Vom Dead Horse Point quer durch Utahs Canyons: Canyonlands, Capitol Reef, Escalante, Bryce Canyon und Zion.',
+hinweis:'Im Winter kann in den Höhenlagen Schnee liegen.',
+tipp:'Zion Lodge Monate im Voraus reservieren. Einige Ziele erreicht man nur über unbefestigte Straßen, dafür einen Geländewagen mieten.',web:'www.zionlodge.com',
+stops:[['Dead Horse Point',38.47,-109.74],['Capitol Reef (Torrey)',38.3,-111.42],['Escalante',37.77,-111.6],['Bryce Canyon',37.64,-112.17],['Zion',37.2,-112.987]],
+weg:[[38.47,-109.74],[38.573,-109.55],[37.871,-109.343],[37.624,-109.478],[37.6,-109.98],[38.373,-110.714],[38.3,-111.42],[37.77,-111.6],[37.64,-112.17],[37.222,-112.684],[37.2,-112.987]],
+sim:[
+{n:'John Muir: Sierra Nevada',l:'USA',a:'Yosemite',b:'Sequoia National Park',km:418,m:[6,7,8,9,10],weg:[[37.745,-119.59],[37.328,-119.65],[36.74,-119.78],[36.74,-118.96],[36.79,-118.67],[36.74,-118.96],[36.565,-118.77]],k:'Drei Nationalparks mit Mammutbäumen und der Abfahrt in den Kings Canyon. In der kalten Jahreszeit viele Sperren und Schneekettenpflicht.'},
+{n:'Stephen King: Maine',l:'USA',a:'Portland (Maine)',b:'Bangor',km:482,m:[6,7,8,9,10],weg:[[43.66,-70.256],[43.838,-69.506],[44.104,-69.109],[44.573,-68.795],[44.543,-68.42],[44.388,-68.204],[44.801,-68.778]],k:'Küstenstraße mit Leuchttürmen und Häfen bis in die Stadt des Horrorautors.'},
+{n:'Jimmy Buffett: Florida Keys',l:'USA',a:'Key Largo',b:'Key West',km:177,m:[12,1,2,3,4,5],weg:[[25.087,-80.447],[24.714,-81.09],[24.555,-81.78]],k:'Inselhüpfen auf den Spuren von Buffett und Hemingway. Von Juli bis November drohen Hurrikane.'}]},
+
+104:{r:'Amerika',t:'In den White Mountains',l:'USA',km:148,m:[6,7,8,9,10],zeit:'Ende September bis Mitte Oktober für die Laubfärbung (Hauptsaison), Sommer zum Wandern. Im Frühling ist es ruhig, aber vieles geschlossen',
+k:'Durch New Hampshire über den Kancamagus Highway, vorbei an Schluchten, Wasserfällen und dem Mount Washington.',
+tipp:'Kleidung in Schichten und feste Schuhe für Wanderungen. An manchen Parkplätzen braucht man einen Parkpass.',web:'www.visitwhitemountains.com',
+stops:[['Conway',43.979,-71.12],['Lincoln',44.046,-71.67],['Bretton Woods',44.258,-71.44],['North Conway',44.054,-71.128]],
+weg:[[43.979,-71.12],[44.046,-71.67],[44.14,-71.68],[44.27,-71.54],[44.258,-71.44],[44.218,-71.41],[44.078,-71.283],[44.054,-71.128]],
+sim:[
+{n:'Crooked Road',l:'USA',a:'Rocky Mount',b:'Breaks Interstate Park',km:531,m:[4,5,6,7,8,9,10],web:'www.myswva.org/tcr',weg:[[36.997,-79.892],[36.911,-80.32],[36.661,-80.924],[36.596,-82.188],[36.65,-82.43],[36.933,-82.629],[37.286,-82.296]],k:'Musikstraße durch Virginia mit Bluegrass, Jamsessions und dem Carter Family Fold.'},
+{n:'Cajun Country',l:'USA',a:'New Orleans',b:'Lafayette',km:274,m:[3,4,5,10,11],weg:[[29.951,-90.072],[29.796,-90.823],[29.699,-91.207],[29.91,-91.9],[30.273,-91.9],[30.224,-92.02]],k:'Sümpfe, Alligatoren, die Tabasco-Fabrik auf Avery Island und Cajun-Musik in Lafayette.'},
+{n:'Wilder Westen',l:'USA',a:'Wickenburg',b:'Flagstaff',km:241,m:[3,4,5,9,10,11],weg:[[33.968,-112.73],[34.54,-112.468],[34.749,-112.114],[34.87,-111.761],[35.198,-111.651]],k:'Cowboymuseen, die alte Bergbaustadt Jerome und die roten Felsen von Sedona.'}]},
+
 110:{r:'Amerika',t:'Der Pacific Coast Highway',l:'USA',km:1690,m:[7,8,9],zeit:'Juli bis September ist es trocken und sonnig, aber voller. Grauwale ziehen März bis Juni nach Norden und November bis Februar nach Süden',
 k:'Von Seattle die Pazifikküste hinunter: wilde Strände, Oregons Klippen, Mammutbäume und zum Schluss die Golden Gate Bridge.',
 tipp:'Fish and Chips beim Bowpicker in Astoria, einem umgebauten Trawler. Rustikal übernachten im Wildspring Guest Habitat in Port Orford.',web:'www.wildspring.com',
