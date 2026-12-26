@@ -19,7 +19,7 @@ async function osrm(pts,geo){
   }catch(e){console.log('  Fehler',e.message)}}
  return null}
 // Fähren, die OSRM nicht kennt oder umfährt: Strecke vor und nach der Fähre getrennt berechnen, dazwischen gerade Linie
-const FAEHRE=[[[54.97,-5.02],[54.62,-5.9]],[[53.348,-6.2],[53.41,-2.99]],[[67.284,14.39],[67.9,13.05]]];
+const FAEHRE=[[[54.97,-5.02],[54.62,-5.9]],[[53.348,-6.2],[53.41,-2.99]],[[67.284,14.39],[67.9,13.05]],[[55.64,-4.823],[55.577,-5.139]],[[56.412,-5.476],[56.471,-5.706]],[[52.588,-9.362],[52.613,-9.383]]];
 async function strecke(P){const S=[[]];P.forEach((p,i)=>{const f=i&&FAEHRE.find(([a,b])=>hav(P[i-1],a)<20&&hav(p,b)<20);if(f){S.at(-1).push(f[0]);S.push([f[1]])}S.at(-1).push(p)});
  const G=[];let weit=0;for(const s of S){const u=s.filter((p,i)=>!i||hav(p,s[i-1])>.05);if(u.length<2){G.push(...u);continue}const r=await osrm(u,1);if(!r)return null;G.push(...r.g);weit=Math.max(weit,r.weit)}
  return{g:G,weit}}
