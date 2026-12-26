@@ -1,6 +1,77 @@
-// Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4. Texte in eigenen Worten.
+// Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4 (Ausnahmen: ww, sp). Texte in eigenen Worten.
 // zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
+110:{r:'Amerika',t:'Der Pacific Coast Highway',l:'USA',km:1690,m:[7,8,9],zeit:'Juli bis September ist es trocken und sonnig, aber voller. Grauwale ziehen März bis Juni nach Norden und November bis Februar nach Süden',
+k:'Von Seattle die Pazifikküste hinunter: wilde Strände, Oregons Klippen, Mammutbäume und zum Schluss die Golden Gate Bridge.',
+tipp:'Fish and Chips beim Bowpicker in Astoria, einem umgebauten Trawler. Rustikal übernachten im Wildspring Guest Habitat in Port Orford.',web:'www.wildspring.com',
+stops:[['Seattle',47.606,-122.332],['Forks',47.95,-124.385],['Astoria',46.188,-123.831],['Port Orford',42.746,-124.497],['Mendocino',39.307,-123.799],['San Francisco',37.775,-122.419]],
+weg:[[47.606,-122.332],[48.118,-123.43],[47.95,-124.385],[46.976,-123.815],[46.188,-123.831],[44.637,-124.053],[42.746,-124.497],[40.802,-124.163],[39.307,-123.799],[38.333,-123.048],[37.775,-122.419]],
+sim:[
+{n:'Moderne Kunst',l:'Frankreich',a:'Menton',b:'Saint-Rémy-de-Provence',km:340,m:[4,5,6,9,10],weg:[[43.775,7.497],[43.7,7.266],[43.58,7.125],[43.529,5.447],[43.677,4.628],[43.789,4.832]],k:'Auf den Spuren von Cocteau, Matisse, Picasso, Cézanne und van Gogh durch Südfrankreich.'},
+{n:'Okanagan Valley Tour',l:'Kanada',a:'Mission Hill',b:'Carmelis',km:35,m:[6,7,8,9],weg:[[49.84,-119.565],[49.88,-119.51],[49.835,-119.485],[49.78,-119.52]],k:'Genussroute am Okanagan Lake mit Weingütern, Lavendelfarm und Ziegenkäse.'},
+{n:'Antike Wunder auf Sizilien',l:'Italien',a:'Palermo',b:'Taormina',km:592,m:[4,5,6,9,10],weg:[[38.116,13.361],[37.941,12.836],[37.311,13.577],[37.075,15.287],[37.502,15.087],[37.852,15.288]],k:'Griechische Tempel in Segesta und Agrigent, barockes Syrakus und das Theater von Taormina mit Blick zum Ätna.'}]},
+
+116:{r:'Amerika',ww:121,sp:122,t:'Von Havanna nach Viñales',l:'Kuba',km:180,m:[1,2,3,4,5],zeit:'Januar bis Mai, dann ist es warm und nicht so voll. Juli und August sind sehr heiß',
+k:'Im Oldtimer vom Malecón an der Nordküste entlang zu den Tabakfeldern und Kalkfelsen des Valle de Viñales.',
+tipp:'Mietwagen sind teuer und müssen lange vorab gebucht werden. In Havanna kann man auch einen Privatwagen mit Fahrer mieten. Abstecher: mit dem Schiff ab Palma Rubia zur Strandinsel Cayo Levisa.',
+stops:[['Havanna',23.136,-82.359],['Bahía Honda',22.906,-83.16],['Palma Rubia',22.86,-83.45],['Viñales',22.616,-83.707]],
+weg:[[23.136,-82.359],[22.99,-82.75],[22.906,-83.16],[22.83,-83.45],[22.616,-83.707]],
+sim:[
+{n:'Die Loireschlösser',l:'Frankreich',a:'Chinon',b:'Chambord',km:225,m:[4,5,6,9,10],weg:[[47.167,0.24],[47.259,0.466],[47.326,0.406],[47.34,0.514],[47.325,1.07],[47.413,0.984],[47.5,1.458],[47.586,1.331],[47.616,1.517]],k:'Neun der bekanntesten Schlösser, darunter Azay-le-Rideau, Villandry, Chenonceau und Amboise.'},
+{n:'Weinregion La Rioja',l:'Spanien',a:'Logroño',b:'Logroño',km:160,m:[5,6,9,10],weg:[[42.466,-2.445],[42.554,-2.584],[42.516,-2.618],[42.544,-2.786],[42.576,-2.848],[42.44,-2.953],[42.326,-2.865],[42.417,-2.733],[42.466,-2.445]],k:'Rundtour zu Bodegas, dem Weinmuseum in Briones, Laguardia und Frank Gehrys Hotel in Elciego.'},
+{n:'Römische Provence',l:'Frankreich',a:'Nîmes',b:'Vaison-la-Romaine',km:205,m:[4,5,6,9,10],weg:[[43.838,4.36],[43.677,4.628],[43.774,4.832],[43.947,4.535],[44.138,4.808],[44.242,5.075]],k:'Arenen, Theater und Aquädukte: Nîmes, Arles, Glanum, der Pont du Gard und Orange.'}]},
+
+124:{r:'Amerika',t:'In den Appalachen',l:'USA',km:924,m:[9,10,11],zeit:'Herbst, die Laubfärbung beginnt gegen Ende September',
+k:'Über Skyline Drive und Blue Ridge Parkway durch die Wälder von Virginia und North Carolina bis zu den Great Smoky Mountains.',
+tipp:'Gemütliches Tempo einplanen. Am Ende lohnt der Abstecher nach Asheville mit seiner Musik- und Kunstszene. Architektonisch besonders ist das Linn Cove Viaduct am Grandfather Mountain.',web:'www.blueridgeparkway.org',
+stops:[['Front Royal',38.904,-78.198],['Rockfish Gap',38.033,-78.859],['Linn Cove Viaduct',36.09,-81.814],['Cherokee',35.5,-83.3]],
+weg:[[38.904,-78.198],[38.66,-78.32],[38.52,-78.437],[38.033,-78.859],[37.55,-79.37],[37.22,-79.87],[36.75,-80.41],[36.44,-81.0],[36.09,-81.814],[35.73,-82.28],[35.36,-82.79],[35.5,-83.3]],
+sim:[
+{n:'Caves Road',l:'Australien',a:'Cape Naturaliste',b:'Cape Leeuwin',km:111,m:[9,10,11,12,1,2,3,4],weg:[[-33.538,115.02],[-33.645,115.03],[-33.86,115.02],[-33.96,115.03],[-34.23,115.06],[-34.374,115.136]],k:'Zwischen zwei Leuchttürmen durch Eukalyptuswälder, vorbei an Höhlen und Stränden in Westaustralien.'},
+{n:'Natchez Trace Parkway',l:'USA',a:'Natchez',b:'Nashville',km:715,m:[4,5,6,9,10,11],weg:[[31.56,-91.403],[32.34,-90.32],[33.33,-89.25],[34.32,-88.71],[34.84,-87.95],[35.53,-87.47],[35.97,-87.07],[36.163,-86.781]],k:'Langer, schmaler Nationalpark auf einem alten Bisonpfad. Tempolimit 80 km/h, vor Beginn tanken.'},
+{n:'Deutsche Alleenstraße',l:'Deutschland',a:'Dessau-Roßlau',b:'Dessau-Roßlau',km:868,m:[4,5,6,7,8,9,10],weg:[[51.836,12.246],[51.789,11.141],[51.906,10.43],[51.209,10.458],[50.978,11.029],[50.98,11.329],[51.05,13.74],[51.34,12.373],[51.836,12.246]],k:'Rundkurs über Quedlinburg, Goslar, Erfurt, Weimar, Dresden und Leipzig, meist unter Alleebäumen.'}]},
+
+130:{r:'Amerika',t:'Cabot Trail auf der Kap-Breton-Insel',l:'Kanada',km:297,m:[6,7,8,9,10],zeit:'Juni bis Oktober. Im Herbst bunte Wälder und das Festival Celtic Colours',
+k:'Rundkurs in Nova Scotia zwischen Klippen, Hochland und Fischerdörfern, mit Walen, Elchen und gälischer Musik.',
+tipp:'Fischfrikadellen im Rusty Anchor probieren, Übernachten in der Keltic Lodge bei Ingonish. Wanderung zum Sonnenuntergang: Skyline Trail.',web:'kelticlodge.ca',
+stops:[['Baddeck',46.1,-60.754],['Ingonish Beach',46.64,-60.41],['Cape North',46.88,-60.52],['Pleasant Bay',46.83,-60.8],['Chéticamp',46.63,-61.01],['Margaree Forks',46.335,-61.095],['Baddeck',46.1,-60.754]],
+weg:[[46.1,-60.754],[46.21,-60.6],[46.64,-60.41],[46.88,-60.52],[46.83,-60.8],[46.63,-61.01],[46.335,-61.095],[46.1,-60.754]],
+sim:[
+{n:'Pilgrim Trail',l:'USA',a:'Provincetown',b:'Salem',km:217,m:[5,6,7,8,9,10],weg:[[42.058,-70.179],[41.759,-70.494],[41.958,-70.667],[42.36,-71.058],[42.519,-70.896]],k:'Auf den Spuren der Pilgerväter von Cape Cod über Plymouth und Boston in die Hexenstadt Salem.'},
+{n:'Im Schatten des Vesuvs',l:'Italien',a:'Neapel',b:'Sorrent',km:90,m:[4,5,6,9,10],weg:[[40.852,14.268],[40.806,14.348],[40.828,14.428],[40.749,14.485],[40.626,14.376]],k:'Herculaneum, Auffahrt zum Vulkan, Pompeji und die Küstenstraße nach Sorrent.'},
+{n:'Deutsche Burgenstraße',l:'Deutschland',a:'Mannheim',b:'Bayreuth',km:600,m:[4,5,6,7,8,9,10],weg:[[49.487,8.466],[49.41,8.71],[49.28,9.13],[49.142,9.21],[49.377,10.179],[49.452,11.077],[49.892,10.887],[50.259,10.964],[49.945,11.571]],k:'Eine Burg nach der anderen: Heidelberg, Guttenberg, Rothenburg, Nürnberg, Bamberg und Coburg.'}]},
+
+136:{r:'Amerika',t:'Going to the Sun im Glacier National Park',l:'USA',km:80.5,dauer:'2 Stunden Fahrt, besser 4 mit Pausen',m:[7,8,9,10],zeit:'Nur von Ende Juni oder Anfang Juli bis Mitte Oktober geöffnet, je nach Schnee',
+k:'Schmale Panoramastraße in Montana, die sich an Felswänden entlang durch ein Gletschertal zum Pass hinaufzieht.',
+hinweis:'Vorher auf nps.gov/glac prüfen, ob die Straße offen ist. Unterwegs gibt es keine Tankstelle. Viel Verkehr und fast immer Baustellen.',
+tipp:'Von Westen nach Osten fahren, so wirkt die Landschaft am besten. Übernachten in der historischen Lake McDonald Lodge.',web:'www.nps.gov/glac',
+stops:[['West Glacier',48.496,-113.981],['Logan Pass',48.696,-113.718],['St. Mary',48.744,-113.428]],
+weg:[[48.496,-113.981],[48.617,-113.878],[48.742,-113.8],[48.696,-113.718],[48.744,-113.428]],
+sim:[
+{n:'Four Corners Cruise',l:'USA',a:'Las Vegas',b:'Red Rock Canyon',km:2980,m:[4,5,9,10],weg:[[36.17,-115.14],[36.45,-114.52],[37.2,-112.99],[36.91,-111.46],[36.98,-110.1],[37.23,-108.49],[37.275,-107.88],[35.687,-105.938],[35.084,-106.65],[35.198,-111.651],[36.06,-112.14],[35.19,-114.053],[36.135,-115.427]],k:'Große Südwestrunde durch fünf Staaten: Zion, Horseshoe Bend, Monument Valley und Grand Canyon.'},
+{n:'The Hogback',l:'USA',a:'Torrey',b:'Escalante',km:112,m:[5,6,9,10],weg:[[38.3,-111.42],[38.02,-111.33],[37.908,-111.424],[37.77,-111.6]],k:'Utahs Route 12 über einen 2750 m hohen Pass und einen schmalen Felskamm ohne viele Haltebuchten. Am Pass liegt oft Schnee.'},
+{n:'Fantastic Canyon Voyage',l:'USA',a:'Wickenburg',b:'Grand Canyon Village',km:459,m:[3,4,5,9,10,11],mb:1,weg:[[33.968,-112.73],[34.54,-112.468],[34.749,-112.114],[34.739,-112.01],[34.87,-111.761],[35.198,-111.651],[36.055,-112.14]],k:'Wildwestorte Prescott und Jerome, Wein in Cottonwood und rote Felsen bis zum Grand Canyon.'}]},
+
+142:{r:'Amerika',t:'Auf leisen Sohlen durch das Napa Valley',l:'USA',km:251,m:[4,5,6,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit. Frühling und Herbst sind mein Richtwert',
+k:'Mit dem Elektroauto von San Francisco durch die Weinberge bis nach Calistoga und zurück, geplant nach Ladestationen.',
+tipp:'Ladestopps vorab planen, zum Beispiel mit PlugShare. Die Angaben im Buch zu Preisen, Reichweiten und Steckern sind von früher.',
+stops:[['San Francisco',37.775,-122.419],['Napa',38.297,-122.286],['Calistoga',38.579,-122.58],['San Francisco',37.775,-122.419]],
+weg:[[37.775,-122.419],[37.87,-122.3],[38.104,-122.236],[38.297,-122.286],[38.44,-122.36],[38.579,-122.58],[38.505,-122.47],[38.297,-122.286],[38.104,-122.236],[37.775,-122.419]],
+sim:[
+{n:'Von Boston nach New York',l:'USA',a:'Boston',b:'New York',km:345,m:[5,6,7,8,9,10],weg:[[42.36,-71.058],[41.49,-71.313],[41.764,-72.685],[40.754,-73.98]],k:'Über die Schindelhäuser von Newport und das Haus von Mark Twain in Hartford, gut mit dem Elektroauto machbar.'},
+{n:'Wein und Wale in Westaustralien',l:'Australien',a:'Perth',b:'Augusta',km:320,m:[6,7,8],mb:1,weg:[[-31.95,115.86],[-32.53,115.72],[-33.327,115.64],[-33.645,115.345],[-33.955,115.075],[-34.316,115.16]],k:'Elektro-Küstenroute südlich von Perth durch die Weinregion Margaret River. Wale vor Augusta von Juni bis August.'},
+{n:'Rundtour auf Mallorca',l:'Spanien',a:'Palma',b:'Palma',km:300,m:[4,5,6,9,10],weg:[[39.57,2.65],[39.51,2.5],[39.58,2.42],[39.71,2.622],[39.766,2.715],[39.77,3.02],[39.57,3.21],[39.43,3.02],[39.57,2.65]],k:'Durch die Serra de Tramuntana über Sóller, dann durch die Weinebene zu den Stränden im Osten.'}]},
+
+148:{r:'Amerika',t:'Highway 61',l:'USA',km:689,m:[3,4,5,9,10],zeit:'Von Frühjahr bis Herbst ist am meisten los, Juni bis August kann es extrem heiß und schwül sein',
+k:'Der Blues Highway von Memphis durchs Mississippi-Delta nach New Orleans, vorbei an den Geburtsorten von Blues, Soul und Rock ’n’ Roll.',
+tipp:'Livemusik gibt es meist am Wochenende, in New Orleans täglich. Hotels in Memphis und New Orleans früh buchen. Abstecher: Elvis’ Geburtsort Tupelo oder Lafayette für Cajun- und Zydeco-Musik.',
+stops:[['Memphis',35.15,-90.049],['Clarksdale',34.2,-90.571],['Tupelo (Abstecher)',34.258,-88.703,0],['Natchez',31.56,-91.403],['New Orleans',29.951,-90.072]],
+weg:[[35.15,-90.049],[34.2,-90.571],[33.41,-91.06],[32.353,-90.878],[31.56,-91.403],[30.451,-91.187],[29.951,-90.072]],
+sim:[
+{n:'Guča-Festival',l:'Serbien',a:'Belgrad',b:'Guča',km:158,m:[8],mb:1,weg:[[44.787,20.457],[44.27,19.89],[43.891,20.35],[43.777,20.226]],k:'Von Belgrad zum kostenlosen Trompetenfestival, das jeden August stattfindet.'},
+{n:'Beatlestour',l:'England',a:'Liverpool',b:'Liverpool',km:50,ca:1,dauer:'1 Tag',m:[4,5,6,7,8,9,10],unsicher:'Länge teils verdeckt, "50 Kilometer" lesbar',weg:[[53.4,-2.992],[53.407,-2.987],[53.386,-2.919],[53.38,-2.884],[53.377,-2.881],[53.353,-2.88],[53.4,-2.992]],k:'Penny Lane, Strawberry Field, Cavern Club und die Elternhäuser der Band.'},
+{n:'Flamencoroute',l:'Spanien',a:'Sevilla',b:'Granada',km:353,m:[3,4,5,9,10,11],weg:[[37.389,-5.984],[37.888,-4.779],[37.177,-3.599]],k:'Flamenco live in Sevilla, Córdoba und den Höhlen von Granada.'}]},
+
 156:{r:'Asien',t:'Von Thimphu nach Gangtey',l:'Bhutan',km:130,dauer:'1 Tag',m:[3,4,5,10,11],zg:1,zeit:'Das Buch nennt keine Reisezeit, beschreibt aber Erdrutsche nach dem Monsunregen. Frühling und Herbst sind mein Richtwert',
 k:'Über die wichtigste Fernstraße Bhutans ins Hochtal Phobjikha. Klingt kurz, kann aber bis zu acht Stunden dauern.',
 hinweis:'Erdrutsche können die Straße sperren. Laut Buch bekommt jeder Besucher Fahrer und Reiseführer zugeteilt, dazu kommt eine tägliche Abgabe. Aktuelle Einreiseregeln vorher prüfen.',
