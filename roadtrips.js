@@ -2,7 +2,7 @@
 // sg = Schwierigkeit laut Inhaltsverzeichnis: 0 leicht, 1 mittel, 2 legendär. kw = Länge der gezeichneten Linie, wenn sie von km abweicht.
 // zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
-10:{sg:1,r:'Afrika & Naher Osten',ww:15,sp:16,t:'Die Selbstfahrersafari',l:'Sambia',km:1400,kw:700,kmt:'rund 700 je Richtung',ca:1,m:[5,6,7,8,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von Mai bis Oktober ist mein Richtwert',
+10:{sg:1,r:'Afrika & Naher Osten',ww:15,sp:16,t:'Die Selbstfahrersafari',l:'Sambia',km:1400,kw:700,kmt:'rund 700 je Richtung',ca:1,m:[5,6,7,8,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von Mai bis Oktober ist ein Richtwert',
 k:'Von Lusaka über die Great East Road in den Südluangwa-Nationalpark: tagsüber zwischen Elefanten und Löwen, nachts im Zelt.',
 tipp:'Kleidung in Grün und hellem Braun: Weiß erkennen die Tiere leicht, dunkle Farben ziehen Tsetsefliegen an. Fernglas, Hut und Taschenlampe einpacken.',
 stops:[['Lusaka',-15.41,28.28],['Chipata',-13.64,32.645],['Mfuwe Gate, Südluangwa',-13.1,31.79]],
@@ -22,7 +22,7 @@ sim:[
 {n:'Namaqualand Flower Route',l:'Südafrika',a:'Nieuwoudtville',b:'Springbok',km:310,m:[8,9],mb:1,weg:[[-31.377,19.112],[-31.61,18.74],[-30.2,17.93],[-30.16,17.8],[-30.2,17.93],[-29.664,17.886]],k:'Im August verwandelt sich die karge Landschaft für kurze Zeit in einen Blumenteppich.'},
 {n:'Route 62',l:'Südafrika',a:'Ashton',b:'Oudtshoorn',km:250,m:[9,10,11,3,4,5],weg:[[-33.83,20.05],[-33.787,20.12],[-33.906,20.72],[-33.493,21.265],[-33.53,21.686],[-33.59,22.2]],k:'Weinstraße durch die Kleine Karoo mit Pässen, Obstgärten und Künstlerorten.'}]},
 
-24:{sg:2,r:'Afrika & Naher Osten',t:'Trip durch die Kalahari von Botswana',l:'Botswana',km:1200,m:[4,5,6,7,8,9],zg:1,piste:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von April bis September ist mein Richtwert',
+24:{sg:2,r:'Afrika & Naher Osten',t:'Trip durch die Kalahari von Botswana',l:'Botswana',km:1200,m:[4,5,6,7,8,9],zg:1,piste:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von April bis September ist ein Richtwert',
 k:'Auf Sandpisten durch das riesige Central Kalahari Game Reserve, eine der einsamsten Gegenden der Welt.',
 hinweis:'Allradwagen mit Campingausrüstung nötig. Tanken kann man nur in Rakops und Lethlakeng: drei Ersatzkanister mitnehmen, im Sand ist der Verbrauch hoch. Satellitentelefon mieten.',
 tipp:'Fahrzeug, Campingplätze und Satellitentelefon organisiert ein Anbieter vor Ort.',web:'www.drivebotswana.com',
@@ -43,7 +43,7 @@ sim:[
 {n:'Death Valley',l:'USA',a:'Baker',b:'Scotty’s Castle',km:610,m:[11,12,1,2,3],weg:[[35.265,-116.07],[35.973,-116.271],[36.23,-116.767],[36.457,-116.866],[36.606,-117.146],[37.032,-117.34]],k:'Salzpfannen, Dünen und Geisterstädte. Viel Wasser und eine gute Klimaanlage sind Pflicht. Scotty’s Castle war bei Drucklegung geschlossen, vorher prüfen.'},
 {n:'Schweizer Alpen',l:'Schweiz',a:'Arosa',b:'Zermatt',km:612,m:[6,7,8,9],weg:[[46.783,9.68],[46.85,9.53],[46.636,8.594],[46.73,8.447],[46.686,7.863],[46.561,8.338],[46.4,8.133],[46.067,7.777]],k:'Pässe, Seen und Gipfelblicke vom Schilthorn und auf den Aletschgletscher. Zermatt ist autofrei, das letzte Stück geht es ab Täsch mit dem Zug.'}]},
 
-36:{sg:0,r:'Afrika & Naher Osten',t:'Auf der Panoramaroute',l:'Südafrika',km:209,m:[4,5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von April bis September ist mein Richtwert',
+36:{sg:0,r:'Afrika & Naher Osten',t:'Auf der Panoramaroute',l:'Südafrika',km:209,m:[4,5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit. Die Trockenzeit von April bis September ist ein Richtwert',
 k:'Durch die Drakensberge am Blyde River Canyon entlang, zu Wasserfällen, Aussichtspunkten und dem Goldgräberort Pilgrim’s Rest.',
 tipp:'Unterwegs die Pancakes im Harrie’s in Graskop probieren. Übernachten am Canyon oder im Pilgrim’s Rest Royal Hotel. Der Krüger-Nationalpark liegt gleich nebenan.',web:'www.southafrica.net',
 stops:[['Hoedspruit',-24.35,30.95],['Three Rondavels',-24.575,30.8],['Graskop',-24.935,30.84],['Pilgrim’s Rest',-24.908,30.757]],
@@ -64,7 +64,7 @@ sim:[
 {n:'Combe Laval',l:'Frankreich',a:'Vassieux-en-Vercors',b:'Pont-en-Royans',km:45,m:[5,6,7,8,9,10],weg:[[44.895,5.37],[44.972,5.352],[45.02,5.29],[45.063,5.343]],k:'In die Felswand gehauene Straße im Vercors, mit niedrigen Überhängen und wenig Platz zum Ausweichen. Nur für Schwindelfreie.'},
 {n:'Serra do Rio do Rastro',l:'Brasilien',a:'Tubarão',b:'São Joaquim',km:134,m:[4,5,6,7,8,9],weg:[[-28.47,-49.0],[-28.39,-49.397],[-28.39,-49.55],[-28.337,-49.637],[-28.294,-49.932]],k:'Nachts beleuchtete Serpentinen durch Schluchten. Busse und Lkw brauchen in den Kurven die ganze Breite.'}]},
 
-50:{sg:0,r:'Amerika',t:'Der Highway nach Hana auf Hawaii',l:'USA',km:52,dauer:'1 bis 2 Tage',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. Die trockeneren Monate April bis Oktober sind mein Richtwert',
+50:{sg:0,r:'Amerika',t:'Der Highway nach Hana auf Hawaii',l:'USA',km:52,dauer:'1 bis 2 Tage',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. Die trockeneren Monate April bis Oktober sind ein Richtwert',
 k:'Über 600 Kurven und 54 meist einspurige Brücken entlang der Regenwaldküste von Maui.',
 hinweis:'Starker Regen kann Schlammlawinen auslösen. Höchstens 40 km/h, Einheimische vorbeilassen.',
 tipp:'Um 8 Uhr losfahren, vorher in Kahului oder Paia volltanken. Wer in Hana übernachtet, kann auf dem Rückweg die restlichen Wasserfälle besuchen.',
@@ -108,7 +108,7 @@ sim:[
 {n:'Etosha-Pfanne',l:'Namibia',a:'Nehale lya Mpingana Gate',b:'Anderson Gate',km:193,m:[5,6,7,8,9,10],weg:[[-18.5,16.73],[-18.807,16.94],[-19.036,16.47],[-19.18,15.918],[-19.33,15.94]],k:'Am Südrand der Salzpfanne von Wasserloch zu Wasserloch, mit Löwen, Elefanten und Nashörnern. Die Pfanne selbst darf man nicht befahren.'},
 {n:'Makgadikgadi Pans',l:'Botswana',a:'Maun',b:'Maun',km:483,m:[5,6,7,8,9,10],piste:1,weg:[[-19.983,23.417],[-20.206,25.24],[-20.47,24.51],[-19.983,23.417]],k:'Mit dem Geländewagen zu Salzpfannen und riesigen Baobabs. In der Regenzeit von November bis März kommen Zebraherden.'}]},
 
-74:{sg:0,r:'Amerika',t:'An der brasilianischen Costa Verde',l:'Brasilien',km:555,m:[4,5,6,7,8,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit, warnt aber vor Schlammlawinen in den Regenmonaten. April bis Oktober ist mein Richtwert',
+74:{sg:0,r:'Amerika',t:'An der brasilianischen Costa Verde',l:'Brasilien',km:555,m:[4,5,6,7,8,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit, warnt aber vor Schlammlawinen in den Regenmonaten. April bis Oktober ist ein Richtwert',
 k:'Auf der BR-101 von Rio de Janeiro nach Santos, zwischen Regenwald und Traumstränden, mit dem Kolonialort Paraty.',
 hinweis:'Viele Radarfallen: Das Schild "Fiscalização Eletrônica" kündigt sie an.',
 tipp:'Übernachten in Paraty oder Picinguaba. Fischküche im Banana da Terra. Abstecher mit der Fähre auf die autofreie Ilha Grande.',web:'www.picinguaba.com',
@@ -223,7 +223,7 @@ sim:[
 {n:'The Hogback',l:'USA',a:'Torrey',b:'Escalante',km:112,m:[5,6,9,10],weg:[[38.3,-111.42],[38.02,-111.33],[37.908,-111.424],[37.77,-111.6]],k:'Utahs Route 12 über einen 2750 m hohen Pass und einen schmalen Felskamm ohne viele Haltebuchten. Am Pass liegt oft Schnee.'},
 {n:'Fantastic Canyon Voyage',l:'USA',a:'Wickenburg',b:'Grand Canyon Village',km:459,m:[3,4,5,9,10,11],mb:1,weg:[[33.968,-112.73],[34.54,-112.468],[34.749,-112.114],[34.739,-112.01],[34.87,-111.761],[35.198,-111.651],[36.055,-112.14]],k:'Wildwestorte Prescott und Jerome, Wein in Cottonwood und rote Felsen bis zum Grand Canyon.'}]},
 
-142:{sg:0,r:'Amerika',t:'Auf leisen Sohlen durch das Napa Valley',l:'USA',km:251,m:[4,5,6,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit. Frühling und Herbst sind mein Richtwert',
+142:{sg:0,r:'Amerika',t:'Auf leisen Sohlen durch das Napa Valley',l:'USA',km:251,m:[4,5,6,9,10],zg:1,zeit:'Das Buch nennt keine Reisezeit. Frühling und Herbst sind ein Richtwert',
 k:'Mit dem Elektroauto von San Francisco durch die Weinberge bis nach Calistoga und zurück, geplant nach Ladestationen.',
 tipp:'Ladestopps vorab planen, zum Beispiel mit PlugShare. Die Angaben im Buch zu Preisen, Reichweiten und Steckern sind von früher.',
 stops:[['San Francisco',37.775,-122.419],['Napa',38.297,-122.286],['Calistoga',38.579,-122.58],['San Francisco',37.775,-122.419]],
@@ -243,7 +243,7 @@ sim:[
 {n:'Beatlestour',l:'England',a:'Liverpool',b:'Liverpool',km:50,ca:1,dauer:'1 Tag',m:[4,5,6,7,8,9,10],unsicher:'Länge teils verdeckt, "50 Kilometer" lesbar',weg:[[53.4,-2.992],[53.407,-2.987],[53.386,-2.919],[53.38,-2.884],[53.377,-2.881],[53.353,-2.88],[53.4,-2.992]],k:'Penny Lane, Strawberry Field, Cavern Club und die Elternhäuser der Band.'},
 {n:'Flamencoroute',l:'Spanien',a:'Sevilla',b:'Granada',km:353,m:[3,4,5,9,10,11],weg:[[37.389,-5.984],[37.888,-4.779],[37.177,-3.599]],k:'Flamenco live in Sevilla, Córdoba und den Höhlen von Granada.'}]},
 
-156:{sg:1,r:'Asien',t:'Von Thimphu nach Gangtey',l:'Bhutan',km:130,dauer:'1 Tag',m:[3,4,5,10,11],zg:1,zeit:'Das Buch nennt keine Reisezeit, beschreibt aber Erdrutsche nach dem Monsunregen. Frühling und Herbst sind mein Richtwert',
+156:{sg:1,r:'Asien',t:'Von Thimphu nach Gangtey',l:'Bhutan',km:130,dauer:'1 Tag',m:[3,4,5,10,11],zg:1,zeit:'Das Buch nennt keine Reisezeit, beschreibt aber Erdrutsche nach dem Monsunregen. Frühling und Herbst sind ein Richtwert',
 k:'Über die wichtigste Fernstraße Bhutans ins Hochtal Phobjikha. Klingt kurz, kann aber bis zu acht Stunden dauern.',
 hinweis:'Erdrutsche können die Straße sperren. Laut Buch bekommt jeder Besucher Fahrer und Reiseführer zugeteilt, dazu kommt eine tägliche Abgabe. Aktuelle Einreiseregeln vorher prüfen.',
 tipp:'Die Gangtey Lodge bietet einen Panoramablick aufs Tal.',web:'www.tourism.gov.bt',
@@ -358,7 +358,7 @@ sim:[
 {n:'Mediterrane Mäander',l:'Spanien',a:'Málaga',b:'Barcelona',km:1095,m:[4,5,6,9,10],weg:[[36.72,-4.42],[36.838,-2.46],[36.765,-2.1],[37.606,-0.986],[39.47,-0.376],[41.119,1.245],[41.237,1.806],[41.385,2.173]],k:'Die Mittelmeerküste hinauf: Cabo de Gata, Valencia, römisches Tarragona und Sitges.'},
 {n:'Highway 1 in Florida',l:'USA',a:'Amelia Island',b:'Miami Beach',km:764,m:[11,12,1,2,3,4],weg:[[30.67,-81.462],[30.44,-81.438],[29.895,-81.314],[28.573,-80.8],[26.705,-80.036],[25.79,-80.13]],k:'Küstenfahrt über St. Augustine und das Kennedy Space Center bis Miami.'}]},
 
-224:{sg:0,r:'Europa',t:'Schwarzwälder Höhen',l:'Deutschland',km:121,kmt:'121 (davon 60 Schwarzwaldhochstraße)',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. April bis Oktober ist mein Richtwert ohne Schnee, der Autor des Buchs fuhr im Winter',
+224:{sg:0,r:'Europa',t:'Schwarzwälder Höhen',l:'Deutschland',km:121,kmt:'121 (davon 60 Schwarzwaldhochstraße)',m:[4,5,6,7,8,9,10],zg:1,zeit:'Ganzjährig befahrbar. April bis Oktober ist ein Richtwert ohne Schnee, der Autor des Buchs fuhr im Winter',
 k:'Auf der Schwarzwaldhochstraße von Baden-Baden nach Freudenstadt und durchs Kinzigtal zu den Wasserfällen von Triberg.',
 hinweis:'Im Winter mit Schneeverwehungen rechnen: Winterreifen und Schneeketten mitnehmen und vorher das Wetter prüfen.',
 tipp:'Schwarzwälder Kirschtorte im Café Schäfer in Triberg. Baiersbronn ist für seine Sterneküche bekannt.',web:'www.schwarzwaldhochstrasse.de',
@@ -369,7 +369,7 @@ sim:[
 {n:'Furkapass',l:'Schweiz',a:'Gletsch',b:'Realp',km:31,m:[7,8],mb:1,weg:[[46.562,8.361],[46.572,8.415],[46.598,8.503]],k:'Passstraße aus dem Film "Goldfinger" auf 2431 m, mit Blick zum Rhonegletscher. Im Winter gesperrt.'},
 {n:'Geiranger-Trollstigen',l:'Norwegen',a:'Langevatn',b:'Sogge bru',km:104,m:[5,6,7,8,9,10],mb:1,weg:[[62.01,7.4],[62.101,7.206],[62.31,7.26],[62.457,7.671],[62.5,7.7]],k:'Provinzstraße 63 mit Haarnadelkurven über dem Geirangerfjord. Normalerweise Mai bis Oktober offen, bei Schnee oder Nässe auch mal gesperrt.'}]},
 
-230:{sg:1,r:'Europa',t:'Auf den Spuren der Targa Florio',l:'Italien',km:72,m:[4,5,6,9,10],zeit:'Das Buch rät, den Sommertrubel zu meiden oder ganz früh am Morgen zu fahren. Die Monate sind mein Richtwert',
+230:{sg:1,r:'Europa',t:'Auf den Spuren der Targa Florio',l:'Italien',km:72,m:[4,5,6,9,10],zeit:'Das Buch rät, den Sommertrubel zu meiden oder ganz früh am Morgen zu fahren. Die Monate sind ein Richtwert',
 k:'Runde auf der alten Rennstrecke durch die Madonie-Berge auf Sizilien, mit Hunderten Kurven und einem Stück Küste.',
 tipp:'In Collesano gibt es ein Targa-Florio-Museum. Viele kleine Hotels an der Küste und in den Bergdörfern, Palermo ist rund 50 km entfernt.',
 stops:[['Cerda',37.903,13.817],['Campofelice di Roccella',37.99,13.877],['Collesano',37.92,13.937],['Scillato',37.858,13.906],['Caltavuturo',37.82,13.891],['Cerda',37.903,13.817]],
@@ -417,7 +417,7 @@ sim:[
 {n:'Cape Ann',l:'USA',a:'Newburyport',b:'Gloucester',km:86,m:[6,7,8,9],weg:[[42.812,-70.877],[42.632,-70.783],[42.656,-70.62],[42.616,-70.662]],k:'Küste von Massachusetts mit Stränden, Vogelschutzgebiet und frittierten Muscheln in Essex.'},
 {n:'Tirol und Vorarlberg',l:'Österreich',a:'Bregenz',b:'Salzburg',km:383,m:[5,6,7,8,9,10],weg:[[47.503,9.747],[47.311,10.017],[47.209,10.142],[47.14,10.565],[47.276,10.984],[47.269,11.404],[47.809,13.055]],k:'Bregenzerwälder Käsestraße, Schnaps aus Stanz, Stift Stams und Innsbruck.'}]},
 
-260:{sg:0,r:'Europa',t:'Die Isle of Skye',l:'Schottland',km:119,m:[5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit, der Bealach na Bà ist im Winter aber oft gesperrt. Mai bis September ist mein Richtwert',
+260:{sg:0,r:'Europa',t:'Die Isle of Skye',l:'Schottland',km:119,m:[5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit, der Bealach na Bà ist im Winter aber oft gesperrt. Mai bis September ist ein Richtwert',
 k:'Von Portree vorbei an den Cuillins und über den steilen Pass Bealach na Bà nach Applecross.',
 hinweis:'Steile, enge Passstraße mit Haarnadelkurven. Vorher auf travelscotland.org prüfen, ob sie offen ist.',
 tipp:'Essen im Applecross Inn, Zimmer dort vorab reservieren. Bootsausflüge zu Walen und Robben starten in Portree, Elgol und Shieldaig.',web:'www.applecross.uk.com/inn',
@@ -468,7 +468,7 @@ sim:[
 {n:'Thermalorte',l:'Neuseeland',a:'Hamilton',b:'Taupo',km:235,m:[10,11,12,1,2,3,4],weg:[[-37.787,175.283],[-37.81,175.773],[-38.137,176.25],[-38.28,176.39],[-38.627,176.1],[-38.686,176.07]],k:'Hobbiton in Matamata, Geysire und heiße Quellen um Rotorua, dann zum Kratersee Taupo.'},
 {n:'Der Surf-Highway von Taranaki',l:'Neuseeland',a:'New Plymouth',b:'Hawera',km:105,m:[11,12,1,2,3,4],weg:[[-39.057,174.075],[-39.117,173.95],[-39.456,173.858],[-39.59,174.283]],k:'Auf der SH45 zwischen Surfstränden und dem Vulkan Mt Taranaki.'}]},
 
-292:{sg:0,r:'Ozeanien',t:'Ein Katzensprung von Hobart nach Queenstown',l:'Australien',km:260,m:[11,12,1,2,3,4],zg:1,zeit:'Das Buch nennt keine Reisezeit. Der Sommer auf Tasmanien ist mein Richtwert',
+292:{sg:0,r:'Ozeanien',t:'Ein Katzensprung von Hobart nach Queenstown',l:'Australien',km:260,m:[11,12,1,2,3,4],zg:1,zeit:'Das Buch nennt keine Reisezeit. Der Sommer auf Tasmanien ist ein Richtwert',
 k:'Den Derwent River hinauf zum Lake St Clair und durch die Welterbe-Wildnis Tasmaniens in eine alte Bergbaustadt.',
 tipp:'Übernachten am Lake St Clair, zum Beispiel im alten Pumpenhaus Pumphouse Point am Ende eines 250 m langen Stegs, oder in Queenstown über der Q Bank Gallery.',web:'www.pumphousepoint.com',
 stops:[['Hobart',-42.882,147.327],['Hamilton',-42.558,146.834],['Lake St Clair',-42.116,146.175],['Queenstown',-42.08,145.557]],

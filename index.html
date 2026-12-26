@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Van-Routen Europa</title>
-<meta name="description" content="50 Van-Routen und 150 ähnliche Touren in Europa auf einer Karte, mit Reisezeit, Anreise ab Wien, Tourdauer und Seitenverweis ins Buch.">
+<title>Van-Routen und Roadtrips</title>
+<meta name="description" content="100 Routen aus zwei Büchern, dazu rund 300 ähnliche Touren auf einer Karte, mit Reisezeit, Anreise ab Wien, Tourdauer und Seitenverweis.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f4a53">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -17,11 +17,12 @@
 <body>
 <div class="app" id="app" data-v="karte">
 <header>
-<h1>Van-Routen Europa</h1>
+<h1>Van und Roadtrips</h1>
+<div id="bw" role="group" aria-label="Buch"><button data-b="" aria-pressed="true">Beide</button><button data-b="0" aria-pressed="false"><i class="k0"></i>Van Europa</button><button data-b="1" aria-pressed="false"><i class="k1"></i>Roadtrips</button></div>
 <nav aria-label="Ansicht"><a href="#karte" id="nk">Karte</a><a href="#liste" id="nl">Liste</a></nav>
 </header>
 <section id="buehne">
-<div id="map" role="application" aria-label="Europakarte mit allen Routen"></div>
+<div id="map" role="application" aria-label="Karte mit allen Routen"></div>
 <div class="knopf">
 <button id="sim" aria-pressed="false">Ähnliche Touren</button>
 <button class="fb">Filter</button>
@@ -56,6 +57,7 @@
 <script src="leaflet.js"></script>
 <script src="routen.js"></script>
 <script src="buch.js"></script>
+<script src="roadtrips.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

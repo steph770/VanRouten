@@ -1,14 +1,18 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2226);--ink:light-dark(#12292e,#eef4ee);--mut:light-dark(#50666a,#a5bab8);--line:light-dark(#d5dedd,#2b4449);--soft:light-dark(#eef4f2,#183237);--sea:light-dark(#2b8791,#0a2f37);--land:light-dark(#f7e3a6,#35504a);--edge:light-dark(#b99a4e,#66817a);--head:#0f4a53;--act:#ffcf3f;--r0:#d23c2a;--r1:#7b3596;--r2:#1f7a3d;--r3:#1f4fa8}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2226);--ink:light-dark(#12292e,#eef4ee);--mut:light-dark(#50666a,#a5bab8);--line:light-dark(#d5dedd,#2b4449);--soft:light-dark(#eef4f2,#183237);--sea:light-dark(#2b8791,#0a2f37);--land:light-dark(#f7e3a6,#35504a);--edge:light-dark(#b99a4e,#66817a);--head:#0f4a53;--act:#ffcf3f;--r0:#d23c2a;--r1:#1f4fa8}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow:hidden}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.k0{--c:var(--r0)}.k1{--c:var(--r1)}.k2{--c:var(--r2)}.k3{--c:var(--r3)}
+.k0{--c:var(--r0)}.k1{--c:var(--r1)}
 
 .app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
 header{background:var(--head);color:#fff;padding:max(8px,env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:12px}
 h1{font-size:20px;line-height:1.1;font-weight:800;margin:0;flex:1;padding-top:3px}
+header{flex-wrap:wrap}#bw{order:3;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#bw button{min-height:44px;border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:3px 6px 0;font-size:15px;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:7px}#bw [aria-pressed=true]{background:#fff;color:#12292e;font-weight:600}
+#bw i{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;margin-top:-3px;flex:none}[data-v=detail] #bw{display:none}
+@media(min-width:760px){#bw{order:0;flex:0 1 430px}}
 nav{display:flex;border:2px solid #ffffff66;border-radius:10px;overflow:hidden}
 nav a{color:#fff;text-decoration:none;min-height:40px;display:grid;place-items:center;padding:3px 14px 0}
 nav a[aria-current]{background:#fff;color:#12292e;font-weight:600}
@@ -27,6 +31,7 @@ nav a[aria-current]{background:#fff;color:#12292e;font-weight:600}
 .weg{fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-color-scheme:dark){.leaflet-strassen-pane{filter:invert(1) hue-rotate(180deg) brightness(.85)}}
 .pin{display:grid;place-items:center;border-radius:14px;color:#fff;background:var(--c);border:2px solid #fff;box-shadow:0 1px 3px #0007;font-weight:800;font-size:13px;line-height:1;padding-top:2px;pointer-events:none!important}
+.punkt{border-radius:50%;background:var(--c);border:2px solid #fff;box-sizing:border-box;pointer-events:none!important}
 .pin.s{background:#fff;color:var(--c);border-color:var(--c)}.pin.fav{border-color:var(--act);box-shadow:0 0 0 2px #12292e}.pin.on{background:var(--act);color:#12292e;border-color:#12292e;z-index:9999!important}
 .ort,.stop{white-space:nowrap;font-size:13px;line-height:1;pointer-events:none!important;width:auto!important;height:auto!important;color:light-dark(#3f3823,#dbe5d8)}
 .ort::before,.stop::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:currentColor}
