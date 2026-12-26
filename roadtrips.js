@@ -1,7 +1,76 @@
 // Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4. Texte in eigenen Worten.
 // zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
-194:{r:'Europa',t:null,fehlt:'S. 194 und 197 (Karte und Eckdaten)',
+156:{r:'Asien',t:'Von Thimphu nach Gangtey',l:'Bhutan',km:130,dauer:'1 Tag',m:[3,4,5,10,11],zg:1,zeit:'Das Buch nennt keine Reisezeit, beschreibt aber Erdrutsche nach dem Monsunregen. Frühling und Herbst sind mein Richtwert',
+k:'Über die wichtigste Fernstraße Bhutans ins Hochtal Phobjikha. Klingt kurz, kann aber bis zu acht Stunden dauern.',
+hinweis:'Erdrutsche können die Straße sperren. Laut Buch bekommt jeder Besucher Fahrer und Reiseführer zugeteilt, dazu kommt eine tägliche Abgabe. Aktuelle Einreiseregeln vorher prüfen.',
+tipp:'Die Gangtey Lodge bietet einen Panoramablick aufs Tal.',web:'www.tourism.gov.bt',
+stops:[['Thimphu',27.472,89.639],['Wangdue Phodrang',27.487,89.899],['Gangtey',27.476,90.18]],
+weg:[[27.472,89.639],[27.49,89.75],[27.487,89.899],[27.476,90.18]],
+sim:[
+{n:'Milford Sound',l:'Neuseeland',a:'Te Anau',b:'Milford Sound',km:120,m:[11,12,1,2,3,4],weg:[[-45.415,167.718],[-44.826,168.117],[-44.672,167.926]],k:'Am See entlang, durch das Eglinton Valley und den Homer-Tunnel hinunter zum Fjord.'},
+{n:'Katalanische Pyrenäen',l:'Spanien, Frankreich',a:'Olot',b:'Les Angles',km:138,m:[5,6,7,8,9,10],weg:[[42.181,2.489],[42.22,2.551],[42.2,2.19],[42.305,2.168],[42.432,1.928],[42.464,1.981],[42.577,2.075]],k:'Vom Vulkangebiet Garrotxa über enge Bergstraßen, mit der spanischen Enklave Llívia mitten in Frankreich.'},
+{n:'Route des Grandes Alpes',l:'Frankreich',a:'Thonon-les-Bains',b:'Menton',km:684,m:[6,7,8,9,10],mb:1,weg:[[46.371,6.479],[46.06,6.58],[45.618,6.77],[45.448,6.98],[45.2,6.67],[45.064,6.408],[44.899,6.643],[44.387,6.653],[43.878,7.447],[43.775,7.497]],k:'Sechzehn Alpenpässe vom Genfer See bis ans Mittelmeer, darunter der Galibier. Meist von Juni bis Oktober offen.'}]},
+
+162:{r:'Asien',t:'Von Srinagar nach Manali',l:'Indien',km:910,ca:1,m:[6,7,8,9],zeit:'Der Pass Zoji La ist meist von März bis November offen, die Strecke Leh - Manali aber von Oktober bis Mai meist gesperrt. Bleiben Juni bis September',
+unsicher:'Länge aus unscharfem Foto (rund 434 + 470 bis 480 km)',
+k:'Über einige der höchsten befahrbaren Pässe der Welt durch Kaschmir und Ladakh.',
+hinweis:'Große Höhe und wenige Tankstellen (Srinagar, Sonamarg, Kargil, Mulbekh, Leh, Karu, Tandi, Manali). Genug Wasser oder Wasserreinigungstabletten mitnehmen. Vorher die Sicherheitslage in Kaschmir prüfen.',
+tipp:'Hotels in Kargil, Zeltlager in Sarchu, unterwegs einfache Lokale.',
+stops:[['Srinagar',34.084,74.797],['Kargil',34.557,76.126],['Leh',34.164,77.585],['Sarchu',32.91,77.58],['Manali',32.24,77.19]],
+weg:[[34.084,74.797],[34.28,75.47],[34.557,76.126],[34.164,77.585],[33.83,77.81],[32.91,77.58],[32.571,77.03],[32.24,77.19]],
+sim:[
+{n:'The Old Telegraph Track',l:'Australien',a:'Cairns',b:'The Tip, Cape York',km:1000,ca:1,m:[5,6,7,8,9,10,11],mb:1,piste:1,weg:[[-16.92,145.77],[-15.47,145.25],[-15.56,144.45],[-13.94,143.2],[-12.14,142.62],[-10.89,142.39],[-10.69,142.53]],k:'Harte Piste zum nördlichsten Punkt des Kontinents, nur in der Trockenzeit befahrbar. Flussdurchfahrten mit Salzwasserkrokodilen. Nur mit echtem Geländewagen, Reservekanister und Wasser.'},
+{n:'Ruta 40',l:'Argentinien',a:'Punta Loyola',b:'La Quiaca',km:5000,ca:1,m:[10,11,12,1,2,3],weg:[[-51.6,-69.02],[-50.34,-72.26],[-46.59,-70.93],[-42.91,-71.32],[-41.133,-71.31],[-38.9,-70.07],[-32.89,-68.84],[-29.16,-67.5],[-26.07,-65.98],[-24.22,-66.32],[-22.1,-65.59]],k:'Die Anden entlang durch das ganze Land. Im Süden oft Schotter und Hunderte Kilometer ohne Ort.'},
+{n:'White Rim Road',l:'USA',a:'Potash Road / Shafer Trail',b:'Mineral Bottom Road',km:161,m:[4,5,9,10],piste:1,weg:[[38.452,-109.795],[38.38,-109.79],[38.31,-109.83],[38.27,-109.92],[38.34,-110.0],[38.44,-110.01],[38.526,-109.995]],k:'Schotterpiste am Klippenrand im Canyonlands National Park, nur für Geländewagen und Mountainbikes. Zeltplätze ja, Trinkwasser nein.'}]},
+
+168:{r:'Asien',t:'Auf den Spuren Ho Chi Minhs',l:'Vietnam',km:1887,m:[3,4,5,6,7,8,9],zeit:'März bis September',
+k:'Auf der wenig befahrenen Ho-Chi-Minh-Straße durchs gebirgige Hinterland von Süd nach Nord. Im Buch mit dem Motorrad gefahren.',
+hinweis:'Das Truong-Son-Gebirge hat sein eigenes Wetter: Regenkleidung und gute Landkarte mitnehmen, auf dem Motorrad auch Helm und Schutzkleidung. Vorab klären, ob der eigene Führerschein in Vietnam gilt.',
+tipp:'Einfache, saubere Hotels in fast allen Städten und Dörfern. Lohnender Halt: die Höhlen von Phong Nha.',web:'www.offroadvietnam.com',
+stops:[['Ho-Chi-Minh-Stadt',10.776,106.7],['Pleiku',13.98,108.0],['Hue',16.463,107.59],['Phong Nha',17.59,106.28],['Vinh',18.68,105.68],['Hanoi',21.028,105.834]],
+weg:[[10.776,106.7],[12.667,108.04],[13.98,108.0],[15.44,107.79],[16.05,108.2],[16.463,107.59],[17.59,106.28],[18.68,105.68],[21.028,105.834]],
+sim:[
+{n:'Che Guevara in Argentinien',l:'Argentinien, Chile',a:'Rosario',b:'Santiago',km:2446,m:[10,11,12,1,2,3],weg:[[-32.95,-60.64],[-36.62,-64.29],[-38.95,-68.06],[-41.133,-71.31],[-40.574,-73.134],[-33.45,-70.667]],k:'Der Motorradteil von Ches Reise von 1952: durch Weideland nach Bariloche und über die Anden nach Santiago.'},
+{n:'Lee gegen Grant',l:'USA',a:'Fredericksburg',b:'Petersburg',km:300,m:[4,5,6,9,10],weg:[[38.303,-77.461],[38.318,-77.73],[38.2,-77.589],[37.59,-77.287],[37.228,-77.402]],k:'Schlachtfelder der Offensive von 1864 im Amerikanischen Bürgerkrieg, quer durch Virginia.'},
+{n:'Von Dili nach Balibo',l:'Osttimor',a:'Dili',b:'Balibo',km:270,m:[5,6,7,8,9,10],piste:1,weg:[[-8.556,125.56],[-8.752,125.397],[-8.99,125.22],[-8.97,125.042]],k:'Raue Bergstraße, nur mit Enduro oder Geländewagen. Vorher den Rat von Einheimischen einholen. Am Ziel ein altes portugiesisches Fort.'}]},
+
+174:{r:'Asien',t:'Die Kathmandu-Schleife',l:'Nepal',km:700,ca:1,dauer:'4 Tage',m:[10,11,3,4],zeit:'Oktober bis November und März bis April',
+k:'Von Kathmandu über das Bergdorf Bandipur und Pokhara ins Tiefland zu den Nashörnern von Chitwan und über alte Passstraßen zurück.',
+hinweis:'Der Prithvi Highway gilt als stark befahren und gefährlich. Mit Straßensperren und Staus rechnen.',
+tipp:'Dorfhotels in Bandipur und Tansen, Safarihotels in Sauraha. Gegessen wird in einfachen Dhabas am Straßenrand. Werkstätten flicken unterwegs platte Reifen.',
+stops:[['Kathmandu',27.709,85.32],['Bandipur',27.938,84.407],['Begnastal',28.165,84.1],['Tansen',27.867,83.547],['Sauraha',27.585,84.495],['Kathmandu',27.709,85.32]],
+weg:[[27.709,85.32],[27.855,84.558],[27.938,84.407],[28.165,84.1],[28.21,83.985],[27.867,83.547],[27.7,83.45],[27.7,84.43],[27.585,84.495],[27.428,85.03],[27.605,85.09],[27.73,85.12],[27.709,85.32]],
+sim:[
+{n:'Von Guwahati nach Tawang',l:'Indien',a:'Guwahati',b:'Tawang',km:488,dauer:'2 Tage',m:[4,5,10],weg:[[26.145,91.736],[27.013,92.645],[27.265,92.424],[27.503,92.105],[27.586,91.866]],k:'Vom Brahmaputra über den 4170 m hohen Sela-Pass zu einem riesigen buddhistischen Kloster. Genehmigung nötig, von November bis März oft abgeschnitten.'},
+{n:'Über den Khardung La',l:'Indien',a:'Leh',b:'Hunder',km:127,m:[6,7,8,9],weg:[[34.164,77.585],[34.279,77.604],[34.51,77.7],[34.585,77.48]],k:'Über einen der höchsten befahrbaren Pässe der Welt (laut Buch 5359 m) ins Nubra-Tal mit Klöstern und Kamelen. Genehmigung nötig, Reisebüros in Leh besorgen sie.'},
+{n:'Karakorum Highway',l:'Pakistan, China',a:'Gilgit',b:'Kashgar',km:933,m:[5,6,7,8,9,10,11,12],mb:1,weg:[[35.92,74.308],[36.32,74.66],[36.85,75.43],[37.775,75.23],[39.47,75.99]],k:'Alter Seidenstraßenabschnitt über den 4693 m hohen Khunjerab-Pass, offen Mai bis Dezember. In China ist eine Fahrerlaubnis schwer zu bekommen, viele reisen mit Bus oder Rad. Sicherheitslage vorher prüfen.'}]},
+
+180:{r:'Asien',t:'Südkorea: Von Norden nach Süden',l:'Südkorea',km:459,m:[5,9],zeit:'Mai und September. November bis März meiden, dann ist es kalt und es schneit',
+k:'Von Seoul an die Ostküste und dann immer am Japanischen Meer entlang bis zur Hafenstadt Busan, über das historische Gyeongju.',
+tipp:'In Seoul in einem traditionellen Hanok-Gasthaus übernachten. Unterwegs Meeresfrüchte und Strände, zum Beispiel Gyeongpo bei Gangneung.',web:'www.visitkorea.or.kr',
+stops:[['Seoul',37.566,126.978],['Gangneung',37.752,128.876],['Gyeongju',35.856,129.225],['Busan',35.106,129.032]],
+weg:[[37.566,126.978],[37.752,128.876],[36.993,129.4],[36.415,129.365],[36.019,129.343],[35.856,129.225],[35.106,129.032]],
+sim:[
+{n:'Rundfahrt auf Jeju',l:'Südkorea',a:'Jeju-si',b:'Jeju-si',km:181,dauer:'2 bis 3 Tage',m:[4,5,6,9,10],weg:[[33.499,126.531],[33.458,126.93],[33.253,126.56],[33.25,126.41],[33.41,126.265],[33.499,126.531]],k:'Küstenring um die Vulkaninsel, bekannt für Strände und die Taucherinnen Haenyeo.'},
+{n:'Von Busan nach Gwangju',l:'Südkorea',a:'Busan',b:'Gwangju',km:203,m:[4,5,6,9,10],weg:[[35.18,129.075],[35.197,128.57],[35.18,128.108],[34.95,127.487],[35.16,126.852]],k:'Durch den Süden des Landes, mit Abstechern zu Stränden, von der Hafenstadt in die Kunststadt.'},
+{n:'Küstenstraße Baeksu',l:'Südkorea',a:'Giryong-ri',b:'Sukgumi-maeul',km:17,m:[4,5,6,9,10],unsicher:'Lage ungefähr',weg:[[35.265,126.335],[35.31,126.355],[35.345,126.395]],k:'Kurze Panoramastraße (Nr. 77) im Südwesten mit Klippen, Stränden und vielen vorgelagerten Inseln.'}]},
+
+188:{r:'Europa',t:'Der windige, wilde Weg am Atlantik',l:'Irland',km:2600,m:[4,5,6,7,8,9,10],zeit:'April bis Oktober, dann regnet es etwas weniger',
+k:'Der Wild Atlantic Way: die ganze irische Westküste von Donegal bis Kinsale, jede Halbinsel inklusive.',
+tipp:'Regenjacke, Gummistiefel und Wanderschuhe einpacken. Frische Meeresfrüchte gibt es in Pubs und an Imbisswagen.',web:'www.thewildatlanticway.com',
+stops:[['Inishowen (Malin Head)',55.38,-7.37],['Céide Fields',54.308,-9.456],['Galway',53.27,-9.05],['Cliffs of Moher',52.972,-9.426],['Dingle',52.14,-10.27],['Kinsale',51.706,-8.522]],
+weg:[[55.38,-7.37],[55.03,-7.65],[55.276,-7.635],[55.183,-7.97],[54.95,-8.36],[54.709,-8.727],[54.654,-8.11],[54.27,-8.476],[54.308,-9.456],[54.225,-9.99],[53.975,-10.085],[53.8,-9.52],[53.489,-10.02],[53.27,-9.05],[52.972,-9.426],[52.561,-9.93],[52.614,-9.385],[52.27,-9.7],[52.098,-10.45],[52.14,-10.27],[51.948,-10.22],[51.88,-9.583],[51.64,-10.045],[51.68,-9.45],[51.45,-9.81],[51.706,-8.522]],
+sim:[
+{n:'Pan-American Highway',l:'Peru',a:'Lima',b:'Tacna',km:1234,m:[4,5,6,7,8,9,10,11],weg:[[-12.046,-77.043],[-13.834,-76.25],[-14.829,-74.944],[-15.866,-74.247],[-17.194,-70.935],[-18.014,-70.253]],k:'Durch die Küstenwüste mit Nazca-Linien, Weingütern und den Islas Ballestas. Nur bei Tag fahren und bei jeder Gelegenheit volltanken.'},
+{n:'Chapman’s Peak Drive',l:'Südafrika',a:'Hout Bay',b:'Noordhoek',km:9,m:[10,11,12,1,2,3,4],weg:[[-34.043,18.36],[-34.087,18.358],[-34.1,18.377]],k:'Mautstraße mit 114 Kurven in der Klippe über dem Atlantik. Bei sehr schlechtem Wetter gesperrt.'},
+{n:'D-Day-Strände',l:'Frankreich',a:'Caen',b:'Utah Beach',km:142,m:[4,5,6,7,8,9,10],weg:[[49.183,-0.371],[49.335,-0.457],[49.34,-0.622],[49.276,-0.703],[49.37,-0.88],[49.415,-1.175]],k:'Landungsstrände, Museen und Soldatenfriedhöfe an der normannischen Küste.'}]},
+
+194:{r:'Europa',t:'Der Zauberring',l:'Island',km:1336,dauer:'10 bis 14 Tage',m:[5,6,7,8,9],zeit:'Mai und September sind ruhiger und günstiger, Juni bis August ist Hochsaison mit langen, hellen Tagen',
+k:'Die Ringstraße einmal um Island, vorbei an Gletschern, Wasserfällen, schwarzem Sand und heißen Quellen.',
+tipp:'Im Sommer lange im Voraus buchen. Bei nur einer Woche besser eine oder zwei Regionen aussuchen. Das eigene Auto kommt mit der Fähre ab Norddänemark mit. Die Buchkarte zeigt zusätzlich die Halbinsel Snæfellsnes.',
+stops:[['Reykjavík',64.146,-21.942],['Akureyri',65.684,-18.1],['Egilsstaðir',65.267,-14.395],['Höfn',64.254,-15.208],['Vík',63.419,-19.006],['Reykjavík',64.146,-21.942]],
+weg:[[64.146,-21.942],[64.538,-21.92],[65.66,-20.28],[65.684,-18.1],[65.64,-16.91],[65.267,-14.395],[64.254,-15.208],[63.79,-18.05],[63.419,-19.006],[63.933,-21.0],[64.146,-21.942]],
 sim:[
 {n:'Long Island',l:'USA',a:'Central Park',b:'Coney Island',km:429,dauer:'4 Tage',m:[5,6,7,8,9,10],weg:[[40.78,-73.96],[40.946,-73.07],[40.917,-72.662],[41.035,-71.945],[40.884,-72.39],[40.575,-73.98]],k:'Rundfahrt mit Stränden, Weinbergen und Villen bis Montauk und durch die Hamptons zurück.'},
 {n:'Waiheke Island',l:'Neuseeland',a:'Auckland',b:'Te Whau Point',km:62,m:[11,12,1,2,3,4],weg:[[-36.848,174.763],[-36.81,175.025],[-36.783,175.01],[-36.79,175.09],[-36.79,175.155],[-36.83,175.06]],k:'Insel mit Weingütern und Stränden vor Auckland, erreichbar mit der Fähre.'},
