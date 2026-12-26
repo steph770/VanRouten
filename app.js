@@ -27,6 +27,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({fav:S.fav,done:S.do
 const F0={q:'',m:0,h:0,t:0,r:'',s:'',a:false};let F={...F0},B='',vis=T,sim=false,wahl=null,cur=null,unter=null,view='karte',vorher='karte';
 
 // ---- Karte ----
+// Kartenprojektion je Linie nur einmal rechnen (unsere Linien ändern sich nie), das macht den Zoom deutlich schneller
+L.Polyline.prototype._projectLatlngs=function(P,out,bd){if(!(P[0]instanceof L.LatLng)){for(const r of P)this._projectLatlngs(r,out,bd);return}
+ let c=P._w;if(!c){c=P._w=new Float64Array(P.length*2);P.forEach((q,i)=>{const p=L.CRS.EPSG3857.latLngToPoint(q,0);c[2*i]=p.x;c[2*i+1]=p.y})}
+ const k=2**this._map.getZoom(),o=this._map.getPixelOrigin(),r=Array(P.length);for(let i=0;i<r.length;i++)bd.extend(r[i]=new L.Point(Math.round(c[2*i]*k)-o.x,Math.round(c[2*i+1]*k)-o.y));out.push(r)};
 const breit=()=>innerWidth>=760;
 const map=L.map('map',{zoomSnap:.1,touchZoom:false,bounceAtZoomLimits:false,minZoom:.4,maxZoom:15,maxBounds:[[-62,-200],[84,200]],maxBoundsViscosity:.8,attributionControl:false,fadeAnimation:false});
 L.control.attribution({prefix:false}).addAttribution('Karte: Natural Earth, Routen: <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>').addTo(map);
@@ -66,7 +70,11 @@ map.on('click',e=>{const kand=T.filter(x=>x.z[1]._map&&sichtbar(x));let best=nul
   const c=x.z[1].closestLayerPoint(e.layerPoint);if(c)d=Math.min(d,c.distance+(x.eltern?3:0));if(d<bd){bd=d;best=x}}
  if(cur){if(best&&best!==cur)gehe('seite-'+best.id);return}
  waehle(best)});
-fetch('basis.json').then(r=>r.json()).then(a=>{for(const o of a)if(o.k!=='ort')L.polygon(o.p,{renderer:bas,pane:'basis',className:o.k,interactive:false,smoothFactor:.7,stroke:o.k==='land',color:'',fillColor:'',fillOpacity:1,weight:1}).addTo(map);
+// Nur Länder und Seen in der Nähe des Ausschnitts zeichnen, sonst rechnet das Handy bei jedem Zoom die ganze Welt neu
+const LAND=[];function umgebung(){const b=map.getBounds().pad(.8),w=map.getZoom()<4;let neu=0;for(const o of LAND){const s=b.intersects(o.b)&&(o.land||!w||o.gross);if(s===!!o.l._map)continue;if(s){o.l.addTo(map);neu|=o.land}else o.l.remove()}
+ if(neu)for(const o of LAND)if(o.land&&o.l._map)o.l.bringToBack()}
+map.on('moveend',umgebung);
+fetch('basis.json').then(r=>r.json()).then(a=>{for(const o of a)if(o.k!=='ort'){const l=L.polygon(o.p,{renderer:bas,pane:'basis',className:o.k,interactive:false,smoothFactor:.7,stroke:o.k==='land',color:'',fillColor:'',fillOpacity:1,weight:1}),b=l.getBounds();LAND.push({l,b,land:o.k==='land',gross:(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest())>1.5})}umgebung();
  ORT=a.filter(o=>o.k==='ort').sort((p,q)=>q.c-p.c||p.r-q.r);beschriften()}).catch(()=>{});
 
 // Zwei-Finger-Zoom über Pointer Events. Greift auch, wenn ein Finger auf Knopf oder Kurzkarte liegt oder noch eine Zoomanimation läuft.
@@ -119,7 +127,7 @@ function dir(s,e,v){return 'https://www.google.com/maps/dir/?api=1&travelmode=dr
 const tourLink=x=>{const P=x.stops?x.stops.filter(v=>v[3]!==0).map(v=>[v[1],v[2]]):x.weg;let v=P.slice(1,-1);if(v.length>9)v=v.filter((_,i)=>Math.floor(i*9/v.length)!==Math.floor((i-1)*9/v.length)||!i);return dir(P[0].join(','),P.at(-1).join(','),v)};
 const ext=(u,t,c='')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 const faehre=x=>x.an&&x.an.f>=.3?` Davon rund ${de(x.an.f<10?Math.round(x.an.f*2)/2:Math.round(x.an.f))} h auf der Fähre oder im Autozug, ohne Wartezeit.`:'';
-const linie=x=>x.c&&!x.pfad?'<p class="q">Verlauf auf der Karte vereinfacht: Der Routendienst findet hier keine passende Straße.</p>':'';
+const linie=x=>x.c&&!x.pfad?'<p class="q">Verlauf auf der Karte vereinfacht: Der Routendienst findet hier keine passende Straße.</p>':x.kurz?'<p class="q">Die Linie zeigt den Grundverlauf. Die Buchroute macht unterwegs mehr Abstecher und ist daher länger.</p>':'';
 const knoepfe=x=>`<button data-m="fav" data-id="${x.id}" aria-pressed="${S.fav.includes(x.id)}">${S.fav.includes(x.id)?'Gemerkt':'Merken'}</button><button data-m="done" data-id="${x.id}" aria-pressed="${S.done.includes(x.id)}">${S.done.includes(x.id)?'Gefahren':'Als gefahren abhaken'}</button>`;
 function detail(){const x=cur;
  $('detail').innerHTML=`<button class="txt" id="back">${vorher==='liste'?'Zurück zur Liste':'Zurück zur Karte'}</button><h2>${esc(x.t)}</h2><p>${esc(x.k)}</p>
@@ -158,7 +166,7 @@ addEventListener('hashchange',route);
 function dekodieren(s){const P=[];let i=0,y=0,x=0;const n=()=>{let b,v=0,h=0;do{b=s.charCodeAt(i++)-63;v|=(b&31)<<h;h+=5}while(b>=32);return v&1?~(v>>1):v>>1};while(i<s.length){y+=n();x+=n();P.push([y/1e4,x/1e4])}return P}
 const los=()=>{linien();chips();filtern();if(!/^#(liste|seite-)/.test(location.hash))history.replaceState(null,'','#karte');route()};
 fetch('wege.json').then(r=>r.json()).then(w=>{for(const x of T){const o=w[x.id];if(!o)continue;// Küstenstraße mit vielen Fähren: der Routendienst weicht ins Inland aus, dann bleibt die vereinfachte Linie
-  const q=o.km/(x.kw||x.km);if(o.p&&(x.c?q>.6&&q<1.4:!(x.eltern&&q>1.35))){x.pfad=dekodieren(o.p);x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}
+  const q=o.km/(x.kw||x.km);if(o.p&&(x.c?q>.5&&q<(x.piste?1.15:1.4):!(x.eltern&&q>1.35))){x.pfad=dekodieren(o.p);x.kurz=x.c&&q<.8;x.mitte=x.pfad[x.pfad.length>>1]}x.an=o.an;x.he=o.he}
  // Kanaren: Fahrt nach Südspanien plus gut ein Tag Fähre, kein Routendienst rechnet das durch
  for(const i of['22-3','58-2'])ID[i].an={h:55,f:0,text:'über 50 h'}}).catch(()=>{}).then(los);
 const ro=new ResizeObserver(()=>map.invalidateSize());ro.observe($('map'));
