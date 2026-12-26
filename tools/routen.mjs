@@ -3,6 +3,7 @@
 import fs from 'node:fs';import vm from 'node:vm';import crypto from 'node:crypto';
 const V=6,WIEN=[48.2082,16.3738],BASE='https://router.project-osrm.org/route/v1/driving/';
 const w={window:{}};vm.runInNewContext(fs.readFileSync('buch.js','utf8'),w);const B=w.window.BUCH;
+vm.runInNewContext(fs.readFileSync('roadtrips.js','utf8'),w);const W=w.window.ROADTRIPS;
 let alt={};try{alt=JSON.parse(fs.readFileSync('wege.json','utf8'))}catch{}
 const D=Math.PI/180,hav=(a,b)=>12742*Math.asin(Math.sqrt(Math.sin((a[0]-b[0])*D/2)**2+Math.cos(a[0]*D)*Math.cos(b[0]*D)*Math.sin((a[1]-b[1])*D/2)**2));
 const sleep=t=>new Promise(r=>setTimeout(r,t));let n=0;
@@ -35,16 +36,17 @@ function enc(P){let o='',y=0,x=0;const e=v=>{v=v<0?~(v<<1):v<<1;let s='';while(v
  for(const p of P){const a=Math.round(p[0]*1e4),b=Math.round(p[1]*1e4);o+=e(a-y)+e(b-x);y=a;x=b}return o}
 const laenge=P=>P.slice(1).reduce((s,p,i)=>s+hav(P[i],p),0),r1=v=>Math.round(v*10)/10;
 const T=[];for(const[s,x]of Object.entries(B)){T.push({id:s,km:x.km,weg:x.weg,halte:x.stops.map(h=>[h[1],h[2]]),haupt:1});x.sim.forEach((q,i)=>T.push({id:s+'-'+(i+1),km:q.km,weg:q.weg,halte:[q.weg[0],q.weg.at(-1)]}))}
+for(const[s,x]of Object.entries(W)){const f=(id,q,h,haupt)=>T.push({id,km:q.kw||q.km,weg:q.weg,halte:h,haupt,welt:1,flug:!w.window.AUTO(q)});f('w'+s,x,x.stops.filter(h=>h[3]!==0).map(h=>[h[1],h[2]]),1);x.sim.forEach((q,i)=>f('w'+s+'-'+(i+1),q,[q.weg[0],q.weg.at(-1)],0))}
 const neu={};let i=0;
 for(const t of T){const hash=crypto.createHash('md5').update(JSON.stringify([V,t.km,t.weg,t.halte])).digest('hex').slice(0,8);
- if(alt[t.id]?.hash===hash&&alt[t.id].p&&alt[t.id].an){neu[t.id]=alt[t.id];continue}
+ if(alt[t.id]?.hash===hash&&alt[t.id].p&&(alt[t.id].an||t.flug)){neu[t.id]=alt[t.id];continue}
  const K=[];const a=await strecke(t.weg);if(a){a.g=stiche(a.g,t.halte);a.km=laenge(a.g);a.art='weg';K.push(a)}
  if(t.haupt){const b=await strecke(t.halte);if(b){b.g=stiche(b.g,t.halte);b.km=laenge(b.g);b.art='halte';K.push(b)}}
  K.sort((p,q)=>Math.abs(Math.log(p.km/t.km))-Math.abs(Math.log(q.km/t.km)));const k=K[0];
- const o0=alt[t.id]||{},an=o0.an?null:await osrm([WIEN,t.weg[0]]),he=t.haupt&&!o0.he?await osrm([t.weg.at(-1),WIEN]):null;
- const o={hash,buch:t.km};if(o0.an)o.an=o0.an;if(o0.he)o.he=o0.he;if(k){const g=dp(k.g,.0007);o.p=enc(g);o.km=Math.round(k.km);o.art=k.art;o.weit=Math.round(k.weit)}
+ const o0=alt[t.id]||{},an=o0.an||t.flug?null:await osrm([WIEN,t.weg[0]]),he=t.haupt&&!t.welt&&!o0.he?await osrm([t.weg.at(-1),WIEN]):null;
+ const o={hash,buch:t.km};if(o0.an)o.an=o0.an;if(o0.he)o.he=o0.he;if(k){const g=dp(k.g,!t.welt||k.km<800?.0007:k.km<2500?.0015:.003);o.p=enc(g);o.km=Math.round(k.km);o.art=k.art;o.weit=Math.round(k.weit)}
  if(an)o.an={h:r1(an.h),f:r1(an.f),km:Math.round(an.km)};if(he)o.he={h:r1(he.h),f:r1(he.f)};
  neu[t.id]=o;console.log(++i,t.id,'Buch',t.km,'OSRM',K.map(q=>q.art+' '+Math.round(q.km)).join(' / '),'Anreise',JSON.stringify(o.an),'Heim',JSON.stringify(o.he),'weit',o.weit);
  fs.writeFileSync('wege.json','{\n'+Object.entries(neu).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n')}
 fs.writeFileSync('wege.json','{\n'+Object.entries(neu).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');
-console.log(n,'Anfragen',Object.values(neu).filter(o=>!o.p||!o.an).length,'unvollständig');
+console.log(n,'Anfragen',Object.values(neu).filter(o=>!o.p).length,'unvollständig');
