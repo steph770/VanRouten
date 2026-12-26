@@ -1,9 +1,80 @@
 // Zweites Buch: Legendäre Roadtrips (weltweit). Schlüssel = Startseite, Wegweiser = +3, ähnliche = +4. Texte in eigenen Worten.
-// zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind immer geschätzt.
+// zg:1 = Reisezeit geschätzt, weil das Buch keine nennt. Reisezeiten der ähnlichen Trips sind geschätzt, außer bei mb:1 (aus dem Buch).
 window.ROADTRIPS={
-280:{r:'Ozeanien',t:'The Great Ocean Road',l:'Australien',km:550,m:[10,11,12,1,2,3,4,5],zeit:'Oktober bis Mai für den Strand, Mai bis September zum Wale beobachten. Die Straße ist ganzjährig offen',
+236:{r:'Europa',t:'Der Belfast Loop',l:'Nordirland',km:230,m:[6,7,8],zeit:'Sommermonate, dann ist die Chance auf klares Wetter am größten',
+k:'Runde ab Belfast: Küstenstraße von Antrim, Giant’s Causeway und die Buchenallee Dark Hedges.',
+tipp:'Frischer Fisch im Harry’s Shack in Portstewart, danach Honigeis bei Morelli’s. Kleidung zum Schichten einpacken.',
+stops:[['Belfast',54.597,-5.93],['Giant’s Causeway',55.233,-6.518],['Dark Hedges',55.135,-6.381],['Belfast',54.597,-5.93]],
+weg:[[54.597,-5.93],[54.852,-5.815],[54.966,-5.955],[55.08,-6.058],[55.204,-6.245],[55.233,-6.518],[55.135,-6.381],[54.597,-5.93]],
+sim:[
+{n:'Von Portland nach Bar Harbor',l:'USA',a:'Portland (Maine)',b:'Bar Harbor',km:251,m:[6,7,8],mb:1,weg:[[43.66,-70.256],[43.914,-69.965],[43.911,-69.82],[44.188,-69.076],[44.21,-69.065],[44.388,-68.204]],k:'Fischerdörfer, Leuchttürme und Hummerbrötchen, am Ende der Acadia National Park. Laut Buch am besten im Sommer.'},
+{n:'Von Dublin nach Portlaoise',l:'Irland',a:'Dublin',b:'Portlaoise',km:137,m:[5,6,7,8,9],weg:[[53.35,-6.26],[53.138,-6.31],[53.01,-6.327],[53.053,-6.48],[53.035,-7.3]],k:'Durch die Wicklow Mountains über den Pass Sally Gap und das Klostertal Glendalough.'},
+{n:'Von Sydney nach Nelson Bay',l:'Australien',a:'Sydney',b:'Nelson Bay',km:215,m:[10,11,12,1,2,3,4],weg:[[-33.869,151.209],[-32.79,152.08],[-32.72,152.145]],k:'Nordwärts zu Dünen, Palmen und kleinen Badeorten rund um Port Stephens. Dort kann man auch Wale beobachten.'}]},
+
+242:{r:'Europa',t:'Norwegens Westküste',l:'Norwegen',km:650,ca:1,m:[6,7,8],zeit:'Juni bis August, wenn der Trollstigen geöffnet ist',
+k:'Von Bergen durchs Fjordland: Geiranger, Adlerstraße, die elf Kehren des Trollstigen und zum Schluss die Atlantikstraße.',
+hinweis:'Unterwegs gibt es Fähren. Vor der Abfahrt prüfen, ob der Trollstigen offen ist.',
+tipp:'Am besten mit dem eigenen Fahrzeug, Mieten ist teuer. Viele Campingplätze. Alkohol ist teuer, für die Einfuhr gelten Freimengen.',web:'www.toll.no',
+stops:[['Bergen',60.392,5.324],['Flåm',60.863,7.114],['Grotli',62.018,7.65],['Trollstigen',62.457,7.671],['Kristiansund',63.11,7.728]],
+weg:[[60.392,5.324],[60.629,6.415],[60.835,6.68],[60.863,7.114],[60.905,7.187],[61.099,7.48],[61.229,7.1],[61.564,7.997],[61.838,8.568],[62.018,7.65],[62.101,7.206],[62.457,7.671],[62.567,7.687],[62.738,7.16],[63.017,7.354],[63.11,7.728]],
+fehlt:'S. 246 (ähnliche Touren)',sim:[]},
+
+248:{r:'Europa',t:'Historische Route 59',l:'Slowakei',km:90,m:[5,6,7,8,9],zeit:'Mai bis September',dauer:'mindestens 1 Tag',
+k:'Von Banská Bystrica zwischen Großer Fatra und Niederer Tatra bis zur Arwaburg, dem Drehort des Vampirfilms Nosferatu.',
+tipp:'Ein Tag ist knapp, wer die Burg vor der Schließung sehen will, plant Zwischenstopps ein. Übernachten in Ružomberok, zum Beispiel in der Penzión Andrej. Schafskäse gibt es an Ständen entlang der Straße.',
+stops:[['Banská Bystrica',48.736,19.146],['Ružomberok',49.075,19.304],['Dolný Kubín',49.21,19.297],['Arwaburg (Oravský Podzámok)',49.262,19.358]],
+weg:[[48.736,19.146],[48.877,19.223],[49.075,19.304],[49.21,19.297],[49.262,19.358]],
+sim:[
+{n:'Branpass',l:'Rumänien',a:'Brașov',b:'Rucăr',km:65,m:[5,6,7,8,9,10],mb:1,weg:[[45.643,25.588],[45.59,25.46],[45.515,25.367],[45.397,25.17]],k:'Bauernburg von Râșnov, Schloss Bran und Serpentinen mit Blick aufs Bucegi-Gebirge. Im Winter kann die Strecke gefährlich sein.'},
+{n:'Holzkirchenroute',l:'Polen',a:'Krakau',b:'Blizne',km:225,m:[5,6,7,8,9],mb:1,weg:[[50.062,19.938],[49.873,20.55],[49.76,21.228],[49.63,21.19],[49.67,21.89],[49.752,21.965]],k:'Mittelalterliche Holzkirchen im Süden Polens, mehrere davon UNESCO-Welterbe.'},
+{n:'Livradois-Forez',l:'Frankreich',a:'Vichy',b:'Le Puy-en-Velay',km:161,m:[5,6,7,8,9,10],weg:[[46.127,3.426],[45.856,3.548],[45.55,3.742],[45.321,3.696],[45.043,3.885]],k:'Messer aus Thiers, Blauschimmelkäse aus Ambert und Kirchen auf Vulkankegeln.'}]},
+
+254:{r:'Europa',t:'Durch die Picos de Europa',l:'Spanien',km:1000,m:[6,7,8],zeit:'Sommer, die Meeresbrise hält die Hitze in Grenzen',
+k:'Quer durch Nordspanien vom Baskenland über die Berge bis ans "Ende der Welt" in Finisterre, mit viel gutem Essen.',
+tipp:'Übernachten in Paradores: Burgen, Paläste und Klöster, die heute Hotels sind.',web:'www.parador.es/de',
+stops:[['Bilbao',43.263,-2.935],['San Sebastián',43.318,-1.981],['Vitoria-Gasteiz',42.847,-2.673],['Oviedo',43.362,-5.845],['Monforte de Lemos',42.522,-7.514],['Finisterre',42.905,-9.264]],
+weg:[[43.263,-2.935],[43.318,-1.981],[42.847,-2.673],[42.87,-4.5],[43.155,-4.624],[43.362,-5.845],[42.96,-6.07],[42.55,-6.598],[42.522,-7.514],[42.88,-8.545],[42.905,-9.264]],
+sim:[
+{n:'Emilia-Romagna',l:'Italien',a:'Parma',b:'Ravenna',km:245,m:[4,5,6,9,10],weg:[[44.801,10.328],[44.647,10.925],[44.494,11.343],[44.838,11.62],[44.418,12.2]],k:'Schinken und Käse in Parma, Balsamico in Modena, Ragù in Bologna und Mosaike in Ravenna.'},
+{n:'Cape Ann',l:'USA',a:'Newburyport',b:'Gloucester',km:86,m:[6,7,8,9],weg:[[42.812,-70.877],[42.632,-70.783],[42.656,-70.62],[42.616,-70.662]],k:'Küste von Massachusetts mit Stränden, Vogelschutzgebiet und frittierten Muscheln in Essex.'},
+{n:'Tirol und Vorarlberg',l:'Österreich',a:'Bregenz',b:'Salzburg',km:383,m:[5,6,7,8,9,10],weg:[[47.503,9.747],[47.311,10.017],[47.209,10.142],[47.14,10.565],[47.276,10.984],[47.269,11.404],[47.809,13.055]],k:'Bregenzerwälder Käsestraße, Schnaps aus Stanz, Stift Stams und Innsbruck.'}]},
+
+260:{r:'Europa',t:'Die Isle of Skye',l:'Schottland',km:119,m:[5,6,7,8,9],zg:1,zeit:'Das Buch nennt keine Reisezeit, der Bealach na Bà ist im Winter aber oft gesperrt. Mai bis September ist mein Richtwert',
+k:'Von Portree vorbei an den Cuillins und über den steilen Pass Bealach na Bà nach Applecross.',
+hinweis:'Steile, enge Passstraße mit Haarnadelkurven. Vorher auf travelscotland.org prüfen, ob sie offen ist.',
+tipp:'Essen im Applecross Inn, Zimmer dort vorab reservieren. Bootsausflüge zu Walen und Robben starten in Portree, Elgol und Shieldaig.',web:'www.applecross.uk.com/inn',
+stops:[['Portree',57.413,-6.194],['Sligachan',57.29,-6.17],['Applecross',57.433,-5.81]],
+weg:[[57.413,-6.194],[57.29,-6.17],[57.242,-5.91],[57.282,-5.715],[57.334,-5.65],[57.4,-5.5],[57.403,-5.64],[57.419,-5.706],[57.433,-5.81]],
+sim:[
+{n:'Von Alnwick nach Lindisfarne',l:'England',a:'Alnwick Castle',b:'Kloster Lindisfarne',km:56,m:[4,5,6,7,8,9,10],weg:[[55.415,-1.706],[55.609,-1.71],[55.67,-1.8],[55.669,-1.8]],k:'Drei Burgen an der Küste Northumberlands. Lindisfarne ist nur bei Ebbe mit dem Auto erreichbar, für Hin- und Rückfahrt den Gezeitenkalender prüfen. Das Kloster ist von November bis Ende Januar geschlossen.'},
+{n:'Abergwesyn Mountain Pass',l:'Wales',a:'Tregaron',b:'Abergwesyn',km:29,m:[4,5,6,7,8],mb:1,weg:[[52.219,-3.933],[52.175,-3.76],[52.158,-3.68]],k:'Einsame Bergstraße mit den steilen Serpentinen Devil’s Staircase. Uneben und voller Schlaglöcher.'},
+{n:'Von Glasgow nach Fort William',l:'Schottland',a:'Glasgow',b:'Fort William',km:174,m:[4,5,6,7,8,9,10],weg:[[55.861,-4.25],[56.204,-4.71],[56.393,-4.619],[56.663,-5.0],[56.82,-5.105]],k:'Am Loch Lomond entlang und durch das Tal Glen Coe zum Fuß des Ben Nevis.'}]},
+
+266:{r:'Europa',t:'Die wilden Abruzzen',l:'Italien',km:260,m:[5,6,7,8,9],zeit:'Mai bis September',
+k:'Kurvige Bergstraßen durch zwei Nationalparks, vorbei an Scanno und der Burgruine Rocca Calascio bis zum Gran Sasso.',
+tipp:'Trattoria Hostaria dell’Arco in Sulmona, Zimmer in Santo Stefano di Sessanio bei Sextantio. Wanderschuhe und bei Bedarf etwas gegen Reisekrankheit einpacken.',web:'www.sextantio.it',
+stops:[['Sulmona',42.048,13.926],['Scanno',41.903,13.881],['Pescasseroli',41.807,13.789],['Pescocostanzo',41.888,14.066],['Sulmona',42.048,13.926],['Rocca Calascio',42.329,13.688],['Fonte Cerreto',42.426,13.522]],
+weg:[[42.048,13.926],[41.903,13.881],[41.815,13.86],[41.807,13.789],[41.76,13.95],[41.768,14.03],[41.888,14.066],[42.048,13.926],[42.326,13.697],[42.343,13.645],[42.426,13.522]],
+sim:[
+{n:'Die Dolomiten',l:'Italien',a:'Bozen',b:'Cortina d’Ampezzo',km:118,m:[6,7,8,9],weg:[[46.498,11.354],[46.427,11.685],[46.487,11.813],[46.489,11.88],[46.519,12.01],[46.537,12.136]],k:'Große Dolomitenstraße durchs Fassatal und am Sella-Massiv vorbei, mit hohen Pässen und vielen Kehren.'},
+{n:'Der Südosten Siziliens',l:'Italien',a:'Noto',b:'Chiaramonte Gulfi',km:71,m:[4,5,6,9,10],weg:[[36.892,15.07],[36.785,14.907],[36.859,14.761],[36.926,14.725],[37.031,14.702]],k:'Barockstädte Noto, Modica und Ragusa zwischen Schluchten und Trockenmauern.'},
+{n:'Salento',l:'Italien',a:'Otranto',b:'Gallipoli',km:117,m:[5,6,9,10],weg:[[40.146,18.491],[40.0,18.43],[39.797,18.358],[39.9,18.08],[40.056,17.99]],k:'Küstenstraße um die Spitze des Stiefelabsatzes mit felsigen Buchten und klarem Wasser.'}]},
+
+274:{r:'Ozeanien',t:'In den Alpen des Südens',l:'Neuseeland',km:997,m:[2,3,4],zeit:'Ganzjährig lohnend, am wärmsten von Februar bis April',
+k:'Quer über die Südinsel: Arthur’s Pass, Goldgräberstadt Hokitika, die wilde Westküste, Queenstown und am Ende der höchste Berg des Landes.',
+tipp:'Schöne Campingplätze des Department of Conservation. Winzer-Restaurants um Queenstown und Cromwell, Tageswanderungen bei Wanaka und Mt Cook, Sternführungen am Lake Tekapo.',web:'www.mackenzienz.com',
+stops:[['Christchurch',-43.532,172.636],['Hokitika',-42.717,170.965],['Queenstown',-45.031,168.662],['Aoraki/Mt Cook',-43.735,170.096]],
+weg:[[-43.532,172.636],[-42.94,171.564],[-42.717,170.965],[-43.389,170.183],[-43.881,169.042],[-44.7,169.13],[-44.89,169.0],[-45.031,168.662],[-45.038,169.2],[-44.49,169.97],[-44.263,170.1],[-43.735,170.096]],
+sim:[
+{n:'Southern Scenic Route',l:'Neuseeland',a:'Dunedin',b:'Te Anau',km:606,m:[11,12,1,2,3,4],weg:[[-45.874,170.504],[-46.235,169.74],[-46.448,169.815],[-46.56,169.47],[-46.413,168.354],[-46.36,168.016],[-46.0,167.7],[-45.415,167.718]],k:'Durch die verschlafenen Catlins zum Nugget Point, über Invercargill bis ins Fiordland.'},
+{n:'Zwei Pässe',l:'Neuseeland',a:'Christchurch',b:'Christchurch',km:592,dauer:'4 Tage',m:[11,12,1,2,3,4],weg:[[-43.532,172.636],[-42.522,172.83],[-42.378,172.4],[-42.45,171.21],[-42.63,171.18],[-42.94,171.564],[-43.532,172.636]],k:'Rundfahrt über Lewis Pass und Arthur’s Pass, mit Thermalbecken in Hanmer Springs und Goldgräberort Kumara.'},
+{n:'Quer durch Nelson und Marlborough',l:'Neuseeland',a:'Nelson',b:'Blenheim',km:293,m:[11,12,1,2,3,4],weg:[[-41.271,173.284],[-41.25,173.09],[-41.005,173.007],[-41.11,173.01],[-41.803,172.847],[-41.514,173.96]],k:'Weingüter, Craft Beer und ein Abstecher zum Abel Tasman National Park.'}]},
+
+280:{r:'Ozeanien',t:'Great Ocean Road',l:'Australien',km:550,m:[10,11,12,1,2,3,4,5],zeit:'Oktober bis Mai für den Strand, Mai bis September zum Wale beobachten. Die Straße ist ganzjährig offen',
 tipp:'Hostel Apollo Bay Eco YHA, in Forrest Emma Ashton’s Guesthouse und eine Brauerei. Fish and Chips gibt es am Hafen von Apollo Bay.',
-start:'Melbourne',ziel:'Melbourne',
+k:'Australiens berühmteste Küstenstraße: Surfstrände, Regenwald und die Kalksteinsäulen der Zwölf Apostel.',
+stops:[['Melbourne',-37.814,144.963],['Torquay',-38.332,144.326],['Apollo Bay',-38.757,143.669],['Zwölf Apostel',-38.663,143.105],['Forrest',-38.518,143.713],['Melbourne',-37.814,144.963]],
+weg:[[-37.814,144.963],[-38.332,144.326],[-38.541,143.975],[-38.757,143.669],[-38.663,143.105],[-38.757,143.669],[-38.518,143.713],[-38.24,143.99],[-37.814,144.963]],
 sim:[
 {n:'Von Melbourne nach Sydney',l:'Australien',a:'Melbourne',b:'Sydney',km:1000,m:[10,11,12,1,2,3,4],weg:[[-37.814,144.963],[-37.825,147.628],[-37.878,147.99],[-37.473,149.59],[-37.065,149.9],[-35.708,150.175],[-33.869,151.209]],k:'Statt über den Hume Highway durch die Hügel von Gippsland und an der ruhigen Sapphire Coast hinauf.'},
 {n:'Von Denver nach San Francisco',l:'USA',a:'Denver',b:'San Francisco',km:1900,m:[5,6,9,10],weg:[[39.739,-104.99],[39.064,-108.55],[38.995,-110.16],[39.35,-112.577],[39.247,-114.889],[39.493,-117.07],[39.164,-119.767],[37.775,-122.419]],k:'Auf den Spuren des Kultfilms "Vanishing Point" durch Colorado, Utah und Nevada, besser abseits der Interstate 80.'},
