@@ -36,10 +36,11 @@ const da=x=>A.h[x.c]&&(!x.eltern||A.e[x.c]);
 const F0={q:'',m:0,h:0,t:0,r:'',s:''};let F={...F0},vis=new Set(T),wahl=null,cur=null,unter=null,view='karte',vorher='karte';
 
 // ---- Karte ----
-// Kartenprojektion je Linie nur einmal rechnen (unsere Linien ändern sich nie), das macht den Zoom deutlich schneller
+// Kartenprojektion je Linie nur einmal rechnen (unsere Linien ändern sich nie), das macht den Zoom deutlich schneller. In der Übersicht reicht eine gröbere Linie.
 L.Polyline.prototype._projectLatlngs=function(P,out,bd){if(!(P[0]instanceof L.LatLng)){for(const r of P)this._projectLatlngs(r,out,bd);return}
- let c=P._w;if(!c){c=P._w=new Float64Array(P.length*2);P.forEach((q,i)=>{const p=L.CRS.EPSG3857.latLngToPoint(q,0);c[2*i]=p.x;c[2*i+1]=p.y})}
- const k=2**this._map.getZoom(),o=this._map.getPixelOrigin(),r=Array(P.length);for(let i=0;i<r.length;i++)bd.extend(r[i]=new L.Point(Math.round(c[2*i]*k)-o.x,Math.round(c[2*i+1]*k)-o.y));out.push(r)};
+ let c=P._w;if(!c){c=P._w=new Float64Array(P.length*2);P.forEach((q,i)=>{const p=L.CRS.EPSG3857.latLngToPoint(q,0);c[2*i]=p.x;c[2*i+1]=p.y});
+  if(P.length>40){const f=1024,g=L.LineUtil.simplify(P.map((_,i)=>new L.Point(c[2*i]*f,c[2*i+1]*f)),8);P._g=new Float64Array(g.length*2);g.forEach((p,i)=>{P._g[2*i]=p.x/f;P._g[2*i+1]=p.y/f})}}
+ const z=this._map.getZoom();if(z<6&&P._g)c=P._g;const k=2**z,o=this._map.getPixelOrigin(),r=Array(c.length/2);for(let i=0;i<r.length;i++)bd.extend(r[i]=new L.Point(Math.round(c[2*i]*k)-o.x,Math.round(c[2*i+1]*k)-o.y));out.push(r)};
 const breit=()=>innerWidth>=760;
 const map=L.map('map',{zoomSnap:.1,touchZoom:false,bounceAtZoomLimits:false,minZoom:.4,maxZoom:15,maxBounds:[[-62,-200],[84,200]],maxBoundsViscosity:.8,attributionControl:false,fadeAnimation:false});
 L.control.attribution({prefix:false}).addAttribution('Karte: Natural Earth, Routen: <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a>').addTo(map);
