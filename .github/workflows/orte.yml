@@ -1,0 +1,24 @@
+name: Orte nachschlagen
+on:
+  push:
+    branches: [orte]
+    paths: [fragen.json, orte.mjs]
+permissions:
+  contents: write
+jobs:
+  orte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: orte
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node orte.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add antworten.json
+          git commit -m "Orte" && git push
